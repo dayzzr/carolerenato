@@ -1,0 +1,3160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d0b1a">
+<title>Nossa Historia — RPG & Mural do Casal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@500;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Press+Start+2P&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0a1a;
+  --bg2: #1c1230;
+  --card: rgba(20, 18, 38, 0.80);
+  --card-border: rgba(255, 255, 255, 0.14);
+  --text: #f8fafc;
+  --muted: #a5b4cf;
+  --accent: #ff5ca8;
+  --gold: #ffd86b;
+  --font-main: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-title: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+  --wp-blur: 6px;
+  --wp-dim: 0.52;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: var(--font-main);
+  background: radial-gradient(circle at top, var(--bg2) 0%, var(--bg) 70%);
+  overflow-x: hidden;
+  padding-bottom: 48px;
+}
+
+/* Camada de papel de parede personalizavel */
+#wallpaperLayer {
+  position: fixed;
+  inset: -16px;
+  z-index: -2;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(var(--wp-blur));
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+#wallpaperLayer.active { opacity: 1; }
+#wallpaperOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(8, 6, 18, var(--wp-dim));
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+#wallpaperOverlay.active { opacity: 1; }
+
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px 14px;
+}
+
+/* Cabecalho */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+}
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.brand h1 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-size: clamp(18px, 3.2vw, 25px);
+  background: linear-gradient(90deg, var(--gold), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.25;
+}
+.brand .sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+.top-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pill-btn {
+  border: 1px solid var(--card-border);
+  background: rgba(255,255,255,0.07);
+  color: var(--text);
+  padding: 8px 13px;
+  border-radius: 99px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .12s, background .2s, border-color .2s;
+}
+.pill-btn:hover { background: rgba(255,255,255,0.14); border-color: var(--accent); }
+.pill-btn:active { transform: scale(0.96); }
+.pill-btn.active {
+  background: linear-gradient(135deg, var(--accent), #a855f7);
+  border-color: transparent;
+  color: #fff;
+}
+
+/* Contador do casal */
+.counter-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 12px 14px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+.stat-card .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+.stat-card .val { font-size: 17px; font-weight: 800; color: var(--gold); margin-top: 4px; }
+.stat-card .det { font-size: 11px; color: var(--accent); margin-top: 2px; }
+
+/* Abas principais */
+.nav-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.nav-tab {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  color: var(--muted);
+  padding: 11px 6px;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: all .2s;
+}
+.nav-tab.on {
+  background: linear-gradient(135deg, var(--accent), #9333ea);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 6px 20px rgba(255, 92, 168, 0.28);
+}
+.tab-panel { display: none; }
+.tab-panel.on { display: block; animation: fadeIn .25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* Layout do Console RPG */
+.rpg-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 410px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 820px) {
+  .rpg-layout { grid-template-columns: 1fr; }
+}
+
+/* Carcaca fofa estilo Chaveiro / Mini Game Boy */
+.console-shell {
+  background: linear-gradient(160deg, #221d38 0%, #131024 100%);
+  border: 2px solid rgba(255,255,255,0.16);
+  border-radius: 28px;
+  padding: 18px 18px 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.18);
+  position: relative;
+}
+.console-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.led-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+  margin-right: 6px;
+}
+.screen-bezel {
+  background: #05050a;
+  border: 3px solid #2e2948;
+  border-radius: 16px;
+  padding: 8px;
+  box-shadow: inset 0 0 18px rgba(0,0,0,0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#rpgCanvas {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1 / 1;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  border-radius: 6px;
+  background: #000;
+  display: block;
+  touch-action: manipulation;
+}
+
+/* Botoes fisicos K1, K2, BOOT */
+.hw-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+.hw-btn {
+  border: none;
+  border-radius: 16px;
+  padding: 13px 6px;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 13px;
+  color: #fff;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  box-shadow: 0 5px 0 rgba(0,0,0,0.45);
+  transition: transform .07s, box-shadow .07s;
+}
+.hw-btn small { font-size: 10px; font-weight: 600; opacity: 0.85; }
+.hw-btn:active, .hw-btn.pressed {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.45);
+}
+.btn-k1 { background: linear-gradient(135deg, #ff5ca8, #e11d74); }
+.btn-k2 { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+.btn-bt { background: linear-gradient(135deg, #475569, #334155); }
+
+.console-extras {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.mini-act {
+  flex: 1;
+  min-width: 110px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+.mini-act.glow {
+  border-color: var(--gold);
+  background: rgba(255, 216, 107, 0.16);
+  color: var(--gold);
+  animation: pulseGlow 1.3s infinite;
+}
+@keyframes pulseGlow {
+  0%,100% { box-shadow: 0 0 0 0 rgba(255,216,107,0.4); }
+  50% { box-shadow: 0 0 14px 2px rgba(255,216,107,0.55); }
+}
+
+/* Painel lateral (Chaveiro Dele + Capitulos) */
+.side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 16px;
+  backdrop-filter: blur(12px);
+}
+.card h2, .card h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-title);
+  font-size: 16px;
+  color: var(--gold);
+}
+.companion-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.companion-info { flex: 1; min-width: 180px; font-size: 12px; color: var(--muted); line-height: 1.45; }
+.companion-info strong { color: var(--text); display: block; font-size: 13px; margin-bottom: 3px; }
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+  gap: 8px;
+}
+.chap-btn {
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .15s;
+}
+.chap-btn span { display: block; font-size: 10px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+.chap-btn:hover { border-color: var(--accent); background: rgba(255,92,168,0.12); }
+.chap-btn.cur { border-color: var(--gold); background: rgba(255,216,107,0.16); color: var(--gold); }
+
+/* Mural Fofo */
+.mural-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+.mural-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  padding: 15px;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mural-card .m-date {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: rgba(255, 92, 168, 0.2);
+  color: var(--accent);
+}
+.mural-card h4 { margin: 0; font-family: var(--font-title); font-size: 16px; color: var(--gold); }
+.mural-card p { margin: 0; font-size: 13px; color: var(--text); line-height: 1.5; opacity: 0.92; }
+.mural-card img {
+  width: 100%;
+  max-height: 210px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+}
+.mural-card .m-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 6px; }
+
+/* Formularios (Personalizar / Estudio / Conversor) */
+label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; font-weight: 700; }
+input, select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  background: rgba(10, 10, 22, 0.85);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+}
+input[type="color"] { height: 42px; padding: 4px; cursor: pointer; }
+input[type="range"] { padding: 4px 0; background: transparent; border: none; }
+textarea { min-height: 120px; resize: vertical; line-height: 1.45; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.row > * { flex: 1; min-width: 130px; }
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), #a855f7);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.btn-secondary {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.07);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.msg-ok { font-size: 12px; color: #4ade80; margin-top: 8px; min-height: 16px; text-align: center; }
+
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+.preset-chip {
+  padding: 7px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--card-border);
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.preset-chip:hover { border-color: var(--gold); }
+
+.px-preview-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 12px 0;
+}
+#pxConvCanvas {
+  width: 192px;
+  height: 192px;
+  border-radius: 14px;
+  border: 2px solid var(--gold);
+  background: #000;
+  image-rendering: pixelated;
+  touch-action: none;
+  cursor: grab;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.gal-item {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 10px;
+  text-align: center;
+}
+.gal-item canvas {
+  width: 128px;
+  height: 128px;
+  image-rendering: pixelated;
+  border-radius: 8px;
+  border: 1px solid var(--gold);
+}
+.gal-item .cap { font-size: 11px; color: var(--text); margin-top: 6px; font-weight: 700; }
+
+.code-export {
+  font-family: monospace;
+  font-size: 11px;
+  min-height: 150px;
+  background: #070710;
+  color: #a7f3d0;
+}
+</style>
+</head>
+<body>
+<div id="wallpaperLayer"></div>
+<div id="wallpaperOverlay"></div>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <h1 id="siteTitleText">Nossa Historia &lt;3</h1>
+      <div class="sub">Renato &amp; Carol • RPG interativo de bolso e mural de memorias</div>
+    </div>
+    <div class="top-actions">
+      <button class="pill-btn" id="btnDemoTop" onclick="toggleDemoMode()">Demo: OFF</button>
+      <button class="pill-btn" onclick="openTab('tabStyle')">Personalizar</button>
+    </div>
+  </header>
+
+  <section class="counter-strip">
+    <div class="stat-card">
+      <div class="lbl">Juntos desde 30/12/2024</div>
+      <div class="val" id="datingCounter">-- dias</div>
+      <div class="det" id="datingDetail">calculando...</div>
+    </div>
+    <div class="stat-card">
+      <div class="lbl">Match no Tinder (07/11/24)</div>
+      <div class="val" id="matchCounter">-- dias</div>
+      <div class="det">onde tudo comecou</div>
+    </div>
+    <div class="stat-card">
+      <div class="lbl">Proximo marco</div>
+      <div class="val" id="milestoneCounter">--</div>
+      <div class="det" id="milestoneDetail">nosso amor crescendo</div>
+    </div>
+  </section>
+
+  <nav class="nav-tabs">
+    <button class="nav-tab on" data-tab="tabRpg" onclick="openTab('tabRpg')">Jogar RPG</button>
+    <button class="nav-tab" data-tab="tabMural" onclick="openTab('tabMural')">Nosso Mural</button>
+    <button class="nav-tab" data-tab="tabStudio" onclick="openTab('tabStudio')">Estudio / Fotos</button>
+    <button class="nav-tab" data-tab="tabStyle" onclick="openTab('tabStyle')">Personalizar</button>
+  </nav>
+
+  <!-- ==================== ABA 1: RPG INTERATIVO ==================== -->
+  <section id="tabRpg" class="tab-panel on">
+    <div class="rpg-layout">
+      <div class="console-shell">
+        <div class="console-top">
+          <span><span class="led-dot"></span>CHAVEIRO RPG 128x128</span>
+          <span id="sceneBadge">Titulo</span>
+        </div>
+        <div class="screen-bezel">
+          <canvas id="rpgCanvas" width="128" height="128"></canvas>
+        </div>
+
+        <div class="hw-buttons">
+          <button class="hw-btn btn-k1" id="btnK1">K1<small>Avancar / Acao</small></button>
+          <button class="hw-btn btn-k2" id="btnK2">K2<small>&lt;3 / Trocar</small></button>
+          <button class="hw-btn btn-bt" id="btnBoot">BOOT<small>Voltar / Sair</small></button>
+        </div>
+
+        <div class="console-extras">
+          <button class="mini-act" id="btnDemoInline" onclick="toggleDemoMode()">Modo Demo: OFF</button>
+          <button class="mini-act" onclick="applySceneStep(SC_TITLE, 0)">Reiniciar</button>
+          <button class="mini-act" onclick="openSecretFromBar()">Carta Secreta</button>
+        </div>
+      </div>
+
+      <div class="side-col">
+        <div class="card">
+          <h3>Chaveiro Dele (Conexao Virtual)</h3>
+          <div class="companion-box">
+            <div class="companion-info">
+              <strong id="compStatus">Conectado e pronto!</strong>
+              <span id="compHint">Na hora do presente fechado, aperte o botao ao lado para enviar a chave dourada igual aos dois ESPs juntos.</span>
+            </div>
+            <button class="mini-act" id="btnSendKey" onclick="triggerCompanionKey()">Enviar Chave</button>
+            <button class="mini-act" onclick="triggerCompanionHeart()">Mandar &lt;3</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Capitulos da Nossa Historia</h3>
+          <div class="chapter-grid" id="chapterGrid"></div>
+          <div style="font-size:11px;color:var(--muted);margin-top:10px">
+            Dica de teclado no PC: <b>Espaco/Enter</b> = K1 • <b>Seta Dir/C</b> = K2 • <b>Backspace/Esc</b> = BOOT • <b>Setas</b> nos minigames.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABA 2: MURAL DO CASAL ==================== -->
+  <section id="tabMural" class="tab-panel">
+    <div class="card" style="margin-bottom:14px">
+      <h2>Mural de Memorias — Renato &amp; Carol</h2>
+      <p style="margin:0;font-size:13px;color:var(--muted)">
+        Um cantinho so nosso para guardar cada capitulo novo que a gente viver. Voce pode adicionar novas cenas jogaveis no RPG ou cartoes no mural pela aba <b>Estudio / Fotos</b> (ou direto no arquivo no GitHub).
+      </p>
+    </div>
+    <div class="mural-grid" id="muralGrid"></div>
+  </section>
+
+  <!-- ==================== ABA 3: ESTUDIO (CARTA, FOTOS PIXEL ART, NOVAS CENAS) ==================== -->
+  <section id="tabStudio" class="tab-panel">
+    <div class="row" style="align-items:start">
+      <div class="card">
+        <h3>Carta Secreta (com Senha)</h3>
+        <label>Senha da Carta (4 numeros)</label>
+        <input id="inpPin" maxlength="4" inputmode="numeric" placeholder="3012">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+          <input type="checkbox" id="chkDemoLetter" style="width:auto">
+          Abrir e rolar a carta no Modo Demo Automatica
+        </label>
+        <label>Texto da Carta Secreta</label>
+        <textarea id="inpLetter" placeholder="Escreva sua carta aqui..."></textarea>
+        <button class="btn-primary" onclick="saveLetterStudio()">Salvar Carta neste Navegador</button>
+        <div class="msg-ok" id="msgLetter"></div>
+      </div>
+
+      <div class="card">
+        <h3>Conversor de Fotos Reais em Pixel Art Animada</h3>
+        <div class="row">
+          <div>
+            <label>Slot da Foto (Album do RPG)</label>
+            <select id="selSlot" onchange="loadSlotMeta()">
+              <option value="0">Foto 1</option>
+              <option value="1">Foto 2</option>
+              <option value="2">Foto 3</option>
+              <option value="3">Foto 4</option>
+            </select>
+          </div>
+          <div>
+            <label>Escolher Foto</label>
+            <input type="file" id="inpPhotoFile" accept="image/*">
+          </div>
+        </div>
+
+        <div class="px-preview-wrap">
+          <canvas id="pxConvCanvas" width="64" height="64"></canvas>
+          <div style="font-size:11px;color:var(--muted);margin-top:6px">Arraste a imagem para enquadrar (64x64 Pixel Art)</div>
+        </div>
+
+        <div class="row">
+          <div><label>Zoom (<span id="lblZoom">1.20</span>x)</label><input type="range" id="rngZoom" min="1" max="3" step="0.05" value="1.2"></div>
+          <div><label>Contraste (<span id="lblCont">118</span>%)</label><input type="range" id="rngCont" min="85" max="155" step="5" value="118"></div>
+        </div>
+        <div class="row">
+          <div>
+            <label>Paleta RPG</label>
+            <select id="selPal">
+              <option value="0">RPG 16-bit</option>
+              <option value="1">Quente Retro</option>
+              <option value="2">Game Boy Color</option>
+              <option value="3">Pastel Anime</option>
+            </select>
+          </div>
+          <div>
+            <label>Animacao na Foto</label>
+            <select id="selFx">
+              <option value="0">Brilhos RPG</option>
+              <option value="1">Coracoes</option>
+              <option value="2">Neve Natal</option>
+              <option value="3">Confete</option>
+            </select>
+          </div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+          <input type="checkbox" id="chkDither" checked style="width:auto">
+          Dithering Pixel Art (Bayer)
+        </label>
+        <label>Legenda curta (ate 18 letras)</label>
+        <input id="inpCap" maxlength="18" placeholder="Nosso momento &lt;3">
+        <div class="row">
+          <button class="btn-primary" onclick="saveConvertedPhoto()">Salvar Foto no Album</button>
+          <button class="btn-secondary" onclick="clearPhotoSlot()">Limpar Slot</button>
+        </div>
+        <div class="msg-ok" id="msgPhoto"></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>Adicionar Nova Cena no RPG e no Mural</h3>
+      <div class="row">
+        <div><label>Titulo da Nova Memoria</label><input id="ncTitle" placeholder="Ex: Nossa viagem pra praia"></div>
+        <div><label>Data</label><input id="ncDate" placeholder="Ex: 15/02/2027"></div>
+        <div>
+          <label>Cenario Animado no RPG</label>
+          <select id="ncBg">
+            <option value="night">Noite Estrelada</option>
+            <option value="sunset">Por do Sol</option>
+            <option value="garden">Jardim / Flores</option>
+            <option value="beach">Praia / Mar</option>
+            <option value="car">Dentro do Carro</option>
+            <option value="room">Quarto Aconchegante</option>
+            <option value="snow">Neve / Inverno</option>
+          </select>
+        </div>
+      </div>
+      <label>Falas da Cena no RPG (1 fala por linha — ate 50 letras por linha)</label>
+      <textarea id="ncLines" style="min-height:85px" placeholder="Nossa nova aventura juntos!&#10;Cada dia com voce fica ainda melhor."></textarea>
+      <label>Texto completo para o Mural de Memorias</label>
+      <textarea id="ncMural" style="min-height:70px" placeholder="Conta aqui os detalhes dessa memoria especial..."></textarea>
+      <button class="btn-primary" onclick="addCustomScene()">Adicionar ao RPG e ao Mural</button>
+      <div class="msg-ok" id="msgScene"></div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>Publicar no GitHub (Salvar para Ela Ver em Qualquer Celular)</h3>
+      <p style="margin:0 0 8px;font-size:12px;color:var(--muted)">
+        Tudo que voce edita aqui ja fica salvo no seu navegador. Quando quiser deixar permanente no site do GitHub Pages pra Carol abrir do celular dela, clique abaixo, copie o bloco gerado e substitua o <code>SITE_CONFIG</code> no comeco do arquivo <code>index.html</code> no GitHub.
+      </p>
+      <button class="btn-secondary" onclick="exportConfigBlock()">Gerar Codigo SITE_CONFIG Atualizado</button>
+      <textarea id="txtExport" class="code-export" style="margin-top:10px" readonly placeholder="Clique no botao acima para gerar o bloco pronto para colar no GitHub..."></textarea>
+      <button class="btn-primary" onclick="copyExportBlock()">Copiar Codigo Gerado</button>
+      <div class="msg-ok" id="msgExport"></div>
+    </div>
+  </section>
+
+  <!-- ==================== ABA 4: PERSONALIZAR APARENCIA ==================== -->
+  <section id="tabStyle" class="tab-panel">
+    <div class="row" style="align-items:start">
+      <div class="card">
+        <h3>Tema, Cores e Fonte</h3>
+        <label>Temas Prontos</label>
+        <div class="preset-row">
+          <button class="preset-chip" onclick="applyPreset('night')">Noite Estrelada</button>
+          <button class="preset-chip" onclick="applyPreset('sakura')">Rosa Sakura</button>
+          <button class="preset-chip" onclick="applyPreset('natal')">Natal Classico</button>
+          <button class="preset-chip" onclick="applyPreset('cozy')">Cafe Aconchegante</button>
+          <button class="preset-chip" onclick="applyPreset('lilac')">Lilas Sonho</button>
+        </div>
+
+        <label>Titulo da Pagina</label>
+        <input id="stTitle" oninput="liveThemeChange()" placeholder="Nossa Historia <3">
+
+        <label>Estilo da Fonte</label>
+        <select id="stFont" onchange="liveThemeChange()">
+          <option value="quicksand">Fofa &amp; Moderna (Quicksand)</option>
+          <option value="pixel">Retro RPG (Press Start 2P + Nunito)</option>
+          <option value="hand">Romantica Manuscrita (Caveat + Nunito)</option>
+          <option value="serif">Elegante (Playfair Display + Nunito)</option>
+        </select>
+
+        <div class="row">
+          <div><label>Cor de Fundo 1</label><input type="color" id="stBg1" oninput="liveThemeChange()"></div>
+          <div><label>Cor de Fundo 2</label><input type="color" id="stBg2" oninput="liveThemeChange()"></div>
+          <div><label>Cor de Destaque</label><input type="color" id="stAccent" oninput="liveThemeChange()"></div>
+        </div>
+
+        <button class="btn-primary" onclick="saveThemeLocal()">Salvar Aparencia</button>
+        <button class="btn-secondary" onclick="resetThemeDefault()">Restaurar Padrao</button>
+        <div class="msg-ok" id="msgTheme"></div>
+      </div>
+
+      <div class="card">
+        <h3>Papel de Parede de Fundo</h3>
+        <label>Escolher Imagem do Celular / PC</label>
+        <input type="file" id="stWpFile" accept="image/*">
+        <label>Ou Caminho / URL da Imagem (ex: ./fundo.jpg no GitHub)</label>
+        <input id="stWpUrl" placeholder="./fundo.jpg ou https://..." oninput="liveThemeChange()">
+        <div class="row">
+          <div><label>Desfoque (<span id="lblBlur">6</span>px)</label><input type="range" id="stBlur" min="0" max="20" step="1" value="6" oninput="liveThemeChange()"></div>
+          <div><label>Escurecimento (<span id="lblDim">52</span>%)</label><input type="range" id="stDim" min="10" max="85" step="5" value="52" oninput="liveThemeChange()"></div>
+        </div>
+        <button class="btn-secondary" onclick="clearWallpaper()">Remover Papel de Parede</button>
+        <p style="font-size:11px;color:var(--muted);margin-top:10px;line-height:1.45">
+          Dica: para um papel de parede fixo no GitHub Pages que carregue super rapido no celular dela, suba uma foto chamada <b>fundo.jpg</b> na mesma pasta do <b>index.html</b> e coloque <code>./fundo.jpg</code> no campo acima!
+        </p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+// ============================================================================
+//  CONFIGURACAO PRINCIPAL DO SITE (EDITE AQUI PARA PUBLICAR NO GITHUB PAGES)
+// ============================================================================
+const DEFAULT_SITE_CONFIG = {
+  siteTitle: "Nossa Historia <3",
+  matchDate: "2024-11-07",
+  datingDate: "2024-12-30",
+  theme: {
+    font: "quicksand",       // "quicksand" | "pixel" | "hand" | "serif"
+    bg1: "#0c0a1a",
+    bg2: "#241338",
+    accent: "#ff5ca8",
+    wallpaper: "",           // Ex: "./fundo.jpg" se subir a imagem no repositorio
+    blur: 6,
+    dim: 52
+  },
+  secretLetter: {
+    pin: "3012",
+    demoShowLetter: true,
+    text: "Meu amor,\n\nFiz essa versao web do nosso chaveiro pra voce poder abrir a nossa historia de qualquer lugar, sempre que bater saudade.\n\nObrigado por cada risada, cada hot roll, cada carinho e por construir um futuro tao lindo comigo.\n\nEu te amo demais! <3"
+  },
+  // Fotos 64x64 em pixel art (geradas pelo conversor na aba Estudio / Fotos)
+  rpgPhotos: [null, null, null, null],
+
+  // ADICIONE NOVAS CENAS AQUI NO FUTURO! Elas entram automaticamente no RPG e no Mural.
+  extraChapters: [
+    // Exemplo pronto (basta descomentar ou adicionar pela aba Estudio / Fotos):
+    // {
+    //   id: "viagem-2027",
+    //   title: "Nossa proxima aventura",
+    //   date: "2027",
+    //   bg: "sunset",
+    //   lines: ["Mais um capitulo lindo da nossa historia!", "Sempre juntos, meu amor."],
+    //   muralText: "Espaco reservado para o proximo momento inesquecivel nosso."
+    // }
+  ]
+};
+// ============================================================================
+
+const STORAGE_KEY = "nossa_historia_rpg_web_v1";
+let SITE_CONFIG = JSON.parse(JSON.stringify(DEFAULT_SITE_CONFIG));
+
+function loadSiteConfig() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const saved = JSON.parse(raw);
+      SITE_CONFIG = {
+        ...DEFAULT_SITE_CONFIG,
+        ...saved,
+        theme: { ...DEFAULT_SITE_CONFIG.theme, ...(saved.theme || {}) },
+        secretLetter: { ...DEFAULT_SITE_CONFIG.secretLetter, ...(saved.secretLetter || {}) },
+        rpgPhotos: saved.rpgPhotos || DEFAULT_SITE_CONFIG.rpgPhotos,
+        extraChapters: saved.extraChapters || DEFAULT_SITE_CONFIG.extraChapters
+      };
+    }
+  } catch (e) {}
+}
+
+function persistSiteConfig() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(SITE_CONFIG)); } catch (e) {}
+}
+
+// ===================== FONTE BITMAP 5x7 (IDENTICA AO ADAFRUIT_GFX) =====================
+const FONT5X7 = {" ":[0,0,0,0,0],"!":[0,0,95,0,0],"\"":[0,7,0,7,0],"#":[20,127,20,127,20],"$":[36,42,127,42,18],"%":[35,19,8,100,98],"&":[54,73,85,34,80],"'":[0,5,3,0,0],"(":[0,28,34,65,0],")":[0,65,34,28,0],"*":[20,8,62,8,20],"+":[8,8,62,8,8],",":[0,80,48,0,0],"-":[8,8,8,8,8],".":[0,96,96,0,0],"/":[32,16,8,4,2],"0":[62,81,73,69,62],"1":[0,66,127,64,0],"2":[66,97,81,73,70],"3":[33,65,69,75,49],"4":[24,20,18,127,16],"5":[39,69,69,69,57],"6":[60,74,73,73,48],"7":[1,113,9,5,3],"8":[54,73,73,73,54],"9":[6,73,73,41,30],":":[0,54,54,0,0],";":[0,86,54,0,0],"<":[8,20,34,65,0],"=":[20,20,20,20,20],">":[0,65,34,20,8],"?":[2,1,81,9,6],"@":[50,73,121,65,62],"A":[126,17,17,17,126],"B":[127,73,73,73,54],"C":[62,65,65,65,34],"D":[127,65,65,34,28],"E":[127,73,73,73,65],"F":[127,9,9,9,1],"G":[62,65,73,73,122],"H":[127,8,8,8,127],"I":[0,65,127,65,0],"J":[32,64,65,63,1],"K":[127,8,20,34,65],"L":[127,64,64,64,64],"M":[127,2,12,2,127],"N":[127,4,8,16,127],"O":[62,65,65,65,62],"P":[127,9,9,9,6],"Q":[62,65,81,33,94],"R":[127,9,25,41,70],"S":[70,73,73,73,49],"T":[1,1,127,1,1],"U":[63,64,64,64,63],"V":[31,32,64,32,31],"W":[63,64,56,64,63],"X":[99,20,8,20,99],"Y":[7,8,112,8,7],"Z":[97,81,73,69,67],"[":[0,127,65,65,0],"\\":[2,4,8,16,32],"]":[0,65,65,127,0],"^":[4,2,1,2,4],"_":[64,64,64,64,64],"`":[0,1,2,4,0],"a":[32,84,84,84,120],"b":[127,72,68,68,56],"c":[56,68,68,68,32],"d":[56,68,68,72,127],"e":[56,84,84,84,24],"f":[8,126,9,1,2],"g":[12,82,82,82,62],"h":[127,8,4,4,120],"i":[0,68,125,64,0],"j":[32,64,68,61,0],"k":[127,16,40,68,0],"l":[0,65,127,64,0],"m":[124,4,24,4,120],"n":[124,8,4,4,120],"o":[56,68,68,68,56],"p":[124,20,20,20,8],"q":[8,20,20,24,124],"r":[124,8,4,4,8],"s":[72,84,84,84,32],"t":[4,63,68,64,32],"u":[60,64,64,32,124],"v":[28,32,64,32,28],"w":[60,64,48,64,60],"x":[68,40,16,40,68],"y":[12,80,80,80,60],"z":[68,100,84,76,68],"{":[0,8,54,65,0],"|":[0,0,127,0,0],"}":[0,65,54,8,0],"~":[16,8,8,16,8]};
+
+function stripAccents(str) {
+  return (str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/[\u201C\u201D]/g, '"').replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u2013\u2014]/g, "-").replace(/\u2026/g, "...");
+}
+
+// ===================== CANVAS 128x128 & PRIMITIVAS PIXEL ART =====================
+const rpgCanvas = document.getElementById("rpgCanvas");
+const ctx = rpgCanvas.getContext("2d", { alpha: false });
+ctx.imageSmoothingEnabled = false;
+
+const C_BG        = "#000000";
+const C_WHITE     = "#ffffff";
+const C_GOLD      = "#ffff00";
+const C_PINK      = "#ff6eaf";
+const C_HEART     = "#f52355";
+const C_RED       = "#e11e2d";
+const C_GREEN     = "#28b950";
+const C_DGREEN    = "#14692d";
+const C_LIME      = "#87e12d";
+const C_PURPLE    = "#7d41b9";
+const C_SKY       = "#55b9fa";
+const C_NIGHT     = "#0c102a";
+const C_NIGHT2    = "#18163e";
+const C_BOX       = "#0e1024";
+const C_GRAY      = "#8c94a5";
+const C_DGRAY     = "#373c4a";
+const C_ASPHALT   = "#24262e";
+const C_SIDEWALK  = "#a5a29b";
+const C_WARM      = "#ffbe6e";
+const C_SUNSET1   = "#3e1c56";
+const C_SUNSET2   = "#b44460";
+const C_SUNSET3   = "#f59152";
+const C_WOOD      = "#73482a";
+const C_BRICK     = "#914434";
+const C_ROOM      = "#342230";
+const C_WA_GREEN  = "#1c914e";
+const C_CHAT_BLUE = "#2d7deb";
+const C_DRESS     = "#8aaeee";
+const C_DRESS_DK  = "#5c80c6";
+const C_COOKIE    = "#ce985c";
+const C_CHOC      = "#442616";
+const C_TEAL      = "#56b8c6";
+const C_PARCH     = "#20162e";
+
+function rgb(r,g,b) { return `rgb(${r},${g},${b})`; }
+function millis() { return performance.now(); }
+function rand(a, b) { return Math.floor(Math.random() * (b - a)) + a; }
+function constrain(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+function mapVal(x, inMin, inMax, outMin, outMax) {
+  return Math.floor((x - inMin) * (outMax - outMin) / (inMax - inMin) + outMin);
+}
+
+function fillScreen(col) { ctx.fillStyle = col; ctx.fillRect(0, 0, 128, 128); }
+function drawPixel(x, y, col) {
+  x = Math.round(x); y = Math.round(y);
+  if (x < 0 || x >= 128 || y < 0 || y >= 128) return;
+  ctx.fillStyle = col; ctx.fillRect(x, y, 1, 1);
+}
+function fillRect(x, y, w, h, col) {
+  ctx.fillStyle = col; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
+}
+function drawRect(x, y, w, h, col) {
+  x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h);
+  fillRect(x, y, w, 1, col);
+  fillRect(x, y + h - 1, w, 1, col);
+  fillRect(x, y, 1, h, col);
+  fillRect(x + w - 1, y, 1, h, col);
+}
+function drawFastHLine(x, y, w, col) { fillRect(x, y, w, 1, col); }
+function drawFastVLine(x, y, h, col) { fillRect(x, y, 1, h, col); }
+function drawLine(x0, y0, x1, y1, col) {
+  x0 = Math.round(x0); y0 = Math.round(y0); x1 = Math.round(x1); y1 = Math.round(y1);
+  let dx = Math.abs(x1 - x0), sx = x0 < x1 ? 1 : -1;
+  let dy = -Math.abs(y1 - y0), sy = y0 < y1 ? 1 : -1;
+  let err = dx + dy;
+  ctx.fillStyle = col;
+  while (true) {
+    ctx.fillRect(x0, y0, 1, 1);
+    if (x0 === x1 && y0 === y1) break;
+    let e2 = 2 * err;
+    if (e2 >= dy) { err += dy; x0 += sx; }
+    if (e2 <= dx) { err += dx; y0 += sy; }
+  }
+}
+function fillCircle(cx, cy, r, col) {
+  cx = Math.round(cx); cy = Math.round(cy); r = Math.round(r);
+  ctx.fillStyle = col;
+  for (let dy = -r; dy <= r; dy++) {
+    let dx = Math.floor(Math.sqrt(r * r - dy * dy));
+    ctx.fillRect(cx - dx, cy + dy, dx * 2 + 1, 1);
+  }
+}
+function drawCircle(cx, cy, r, col) {
+  cx = Math.round(cx); cy = Math.round(cy); r = Math.round(r);
+  let x = r, y = 0, err = 1 - x;
+  ctx.fillStyle = col;
+  while (x >= y) {
+    ctx.fillRect(cx + x, cy + y, 1, 1); ctx.fillRect(cx + y, cy + x, 1, 1);
+    ctx.fillRect(cx - y, cy + x, 1, 1); ctx.fillRect(cx - x, cy + y, 1, 1);
+    ctx.fillRect(cx - x, cy - y, 1, 1); ctx.fillRect(cx - y, cy - x, 1, 1);
+    ctx.fillRect(cx + y, cy - x, 1, 1); ctx.fillRect(cx + x, cy - y, 1, 1);
+    y++;
+    if (err < 0) err += 2 * y + 1;
+    else { x--; err += 2 * (y - x + 1); }
+  }
+}
+function fillRoundRect(x, y, w, h, r, col) {
+  x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h);
+  r = Math.min(Math.round(r), Math.floor(w / 2), Math.floor(h / 2));
+  fillRect(x + r, y, w - 2 * r, h, col);
+  fillRect(x, y + r, w, h - 2 * r, col);
+  fillCircle(x + r, y + r, r, col);
+  fillCircle(x + w - r - 1, y + r, r, col);
+  fillCircle(x + r, y + h - r - 1, r, col);
+  fillCircle(x + w - r - 1, y + h - r - 1, r, col);
+}
+function drawRoundRect(x, y, w, h, r, col) {
+  x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h);
+  r = Math.min(Math.round(r), Math.floor(w / 2), Math.floor(h / 2));
+  drawFastHLine(x + r, y, w - 2 * r, col);
+  drawFastHLine(x + r, y + h - 1, w - 2 * r, col);
+  drawFastVLine(x, y + r, h - 2 * r, col);
+  drawFastVLine(x + w - 1, y + r, h - 2 * r, col);
+  drawPixel(x + 1, y + 1, col); drawPixel(x + w - 2, y + 1, col);
+  drawPixel(x + 1, y + h - 2, col); drawPixel(x + w - 2, y + h - 2, col);
+}
+function fillTriangle(x0, y0, x1, y1, x2, y2, col) {
+  let pts = [[Math.round(x0), Math.round(y0)], [Math.round(x1), Math.round(y1)], [Math.round(x2), Math.round(y2)]];
+  pts.sort((a, b) => a[1] - b[1]);
+  const [ax, ay] = pts[0], [bx, by] = pts[1], [cx, cy] = pts[2];
+  ctx.fillStyle = col;
+  if (ay === cy) {
+    let lo = Math.min(ax, bx, cx), hi = Math.max(ax, bx, cx);
+    ctx.fillRect(lo, ay, hi - lo + 1, 1);
+    return;
+  }
+  for (let y = ay; y <= cy; y++) {
+    let t1 = (y - ay) / (cy - ay);
+    let xA = ax + (cx - ax) * t1;
+    let xB;
+    if (y < by) {
+      xB = (by === ay) ? bx : ax + (bx - ax) * ((y - ay) / (by - ay));
+    } else {
+      xB = (cy === by) ? bx : bx + (cx - bx) * ((y - by) / (cy - by));
+    }
+    let lo = Math.round(Math.min(xA, xB)), hi = Math.round(Math.max(xA, xB));
+    ctx.fillRect(lo, y, hi - lo + 1, 1);
+  }
+}
+function drawTriangle(x0, y0, x1, y1, x2, y2, col) {
+  drawLine(x0, y0, x1, y1, col);
+  drawLine(x1, y1, x2, y2, col);
+  drawLine(x2, y2, x0, y0, col);
+}
+
+function drawText(txt, x, y, col, sz = 1) {
+  const s = stripAccents(String(txt));
+  ctx.fillStyle = col;
+  let cx = Math.round(x), cy = Math.round(y);
+  for (let i = 0; i < s.length; i++) {
+    const g = FONT5X7[s[i]] || FONT5X7[' '];
+    for (let colIdx = 0; colIdx < 5; colIdx++) {
+      const bits = g[colIdx];
+      for (let rowIdx = 0; rowIdx < 7; rowIdx++) {
+        if ((bits >> rowIdx) & 1) {
+          ctx.fillRect(cx + colIdx * sz, cy + rowIdx * sz, sz, sz);
+        }
+      }
+    }
+    cx += 6 * sz;
+  }
+}
+function drawCenter(txt, y, col, sz = 1) {
+  const s = stripAccents(String(txt));
+  const w = s.length * 6 * sz;
+  drawText(s, Math.max(2, Math.floor((128 - w) / 2)), y, col, sz);
+}
+
+function drawHeart(x, y, r, col) {
+  fillCircle(x - r, y - Math.floor(r / 2), r, col);
+  fillCircle(x + r, y - Math.floor(r / 2), r, col);
+  fillTriangle(x - 2 * r, y - Math.floor(r / 3), x + 2 * r, y - Math.floor(r / 3), x, y + 2 * r, col);
+}
+function drawMiniHeart(x, y, col) {
+  fillRect(x + 1, y, 2, 1, col); fillRect(x + 4, y, 2, 1, col);
+  fillRect(x, y + 1, 7, 2, col); fillRect(x + 1, y + 3, 5, 1, col);
+  fillRect(x + 2, y + 4, 3, 1, col); drawPixel(x + 3, y + 5, col);
+}
+function drawSparkle(x, y, col, sz = 2) {
+  drawFastHLine(x - sz, y, sz * 2 + 1, col);
+  drawFastVLine(x, y - sz, sz * 2 + 1, col);
+  drawPixel(x, y, C_WHITE);
+}
+
+// ===================== PARTICULAS =====================
+let snow = [];
+let fHearts = [];
+let confetti = [];
+
+function initSnow() {
+  snow = [];
+  for (let i = 0; i < 26; i++) {
+    snow.push({ x: rand(0, 128), y: rand(0, 128), sp: 0.35 + rand(0, 10) * 0.08, drift: rand(0, 628) / 100 });
+  }
+}
+function updateAndDrawSnow(maxY = 128, tint1 = C_WHITE, tint2 = rgb(180, 210, 245)) {
+  const now = millis();
+  for (let i = 0; i < snow.length; i++) {
+    let s = snow[i];
+    s.y += s.sp;
+    s.x += Math.sin(now / 700 + s.drift) * 0.25;
+    if (s.y >= maxY) { s.y = 0; s.x = rand(0, 128); }
+    if (s.x < 0) s.x = 127;
+    if (s.x > 127) s.x = 0;
+    let ix = Math.floor(s.x), iy = Math.floor(s.y);
+    drawPixel(ix, iy, (i % 3 === 0) ? tint1 : tint2);
+    if (i % 5 === 0 && iy + 1 < maxY) drawPixel(ix + 1, iy, tint1);
+  }
+}
+function spawnHeart(x, y, col = C_HEART) {
+  if (fHearts.length >= 18) fHearts.shift();
+  fHearts.push({ x: x + rand(-4, 5), y, vy: 0.52 + rand(0, 5) * 0.1, col });
+}
+function updateAndDrawHearts() {
+  const now = millis();
+  for (let i = fHearts.length - 1; i >= 0; i--) {
+    let h = fHearts[i];
+    h.y -= h.vy;
+    h.x += Math.sin(now / 220 + i) * 0.3;
+    if (h.y < -8) { fHearts.splice(i, 1); continue; }
+    drawMiniHeart(Math.floor(h.x), Math.floor(h.y), h.col);
+  }
+}
+function spawnBurst(cx, cy, cookieMode = false) {
+  const colsParty = [C_GOLD, C_PINK, C_SKY, C_GREEN, C_HEART];
+  const colsCookie = [C_COOKIE, C_CHOC, C_WARM, C_WOOD, C_COOKIE];
+  confetti = [];
+  for (let i = 0; i < 28; i++) {
+    let a = rand(0, 628) / 100;
+    let sp = (cookieMode ? 0.9 : 1.1) + rand(0, 22) / 10;
+    confetti.push({
+      x: cx, y: cy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.4,
+      col: cookieMode ? colsCookie[i % 5] : colsParty[i % 5]
+    });
+  }
+}
+function updateAndDrawConfetti() {
+  for (let i = confetti.length - 1; i >= 0; i--) {
+    let c = confetti[i];
+    c.x += c.vx; c.y += c.vy; c.vy += 0.11;
+    if (c.y > 128) { confetti.splice(i, 1); continue; }
+    fillRect(Math.floor(c.x), Math.floor(c.y), 2, 2, c.col);
+  }
+}
+
+// ===================== SPRITES PIXEL ART (CAROL & RENATO) =====================
+const SPR_CAROL = [
+  "....122221....","...12222221...","..1232222321..","..1234444321..",
+  ".123444444321.",".123564465321.",".123554455321.",".123744447321.",
+  ".123447744321.",".122344443221.",".122984489221.",".123888888321.",
+  ".129888888921.","..1488888841..","..1498888941..","....AAAAAA....",
+  "....AAAAAA....","....AA..AA....","....AA..AA....","...BBB..BBB..."
+];
+const SPR_CAROL_WED = [
+  "....122221....","...12222221...","..1232222321..","..1234444321..",
+  "..2344444432..","..2356446532..","..2355445532..","..2374444732..",
+  "...34477443...","....344443....","...88944444...","..4888888884..",
+  "..4988888894..","..4.888888.4..","...98888889...","...98888889...",
+  "..9888888889..","..9888888889..","..9888888889..","...99888899..."
+];
+const SPR_RENATO = [
+  "...12222221...","..1222222221..","..1224444221..","..1444444441..",
+  "..2411441142..","..2467447642..","..5444444445..","..C4CCCCCC4C..",
+  "...C477774C...","....CCCCCC....","...98844889...","..9888888889..",
+  "..9888888889..","..4988888894..","..4988888894..","....AAAAAA....",
+  "....AAAAAA....","....AA..AA....","....AA..AA....","...BBB..BBB..."
+];
+const SPR_RENATO_WED = [
+  "...12222221...","..1222222221..","..1224444221..","..1444444441..",
+  "..2411441142..","..2467447642..","..5444444445..","..C4CCCCCC4C..",
+  "...C477774C...","....CCCCCC....","...88D44D88...","..888DDDD888..",
+  "..888DDDD888..","..488DDDD884..","..488DDDD884..","....888888....",
+  "....888888....","....88..88....","....88..88....","...111..111..."
+];
+
+const CAROL_PAL = {
+  '1': rgb(68,44,28), '2': rgb(126,86,52), '3': rgb(248,224,132), '4': rgb(250,218,196),
+  '5': rgb(110,225,210), '6': rgb(28,45,52), '7': rgb(242,135,160), '8': rgb(112,78,62),
+  '9': rgb(74,50,38), 'A': rgb(52,82,138), 'B': rgb(242,242,248)
+};
+const RENATO_PAL = {
+  '1': rgb(28,24,24), '2': rgb(54,44,40), '4': rgb(224,174,138), '5': rgb(196,146,112),
+  '6': rgb(26,20,20), '7': rgb(246,242,236), '8': rgb(28,32,40), '9': rgb(78,84,98),
+  'A': rgb(46,58,82), 'B': rgb(226,226,232), 'C': rgb(40,32,28), 'D': rgb(34,62,122)
+};
+
+function drawSpriteChar(x, y, isCarol, scale = 2, happy = false, walkFrame = false, santaHat = false, outfit = 0, maxRows = 20) {
+  const spr = isCarol ? (outfit === 1 ? SPR_CAROL_WED : SPR_CAROL) : (outfit === 1 ? SPR_RENATO_WED : SPR_RENATO);
+  const autoBlink = !happy && (((millis() + (isCarol ? 0 : 900)) % 3600) < 130);
+  const closedEyes = happy || autoBlink;
+  const rows = Math.min(20, maxRows);
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < 14; col++) {
+      let ch = spr[row][col];
+      if (ch === '.') continue;
+      if (closedEyes && row === 5 && (col === 4 || col === 5 || col === 8 || col === 9)) ch = isCarol ? '6' : '1';
+      else if (closedEyes && row === 6 && (col === 4 || col === 5 || col === 8 || col === 9)) ch = '4';
+      let dy = row;
+      if (walkFrame && row >= 17 && col < 7) dy = row - 1;
+      let color = isCarol ? (outfit === 1 && ch === '8' ? C_DRESS : (outfit === 1 && ch === '9' ? C_DRESS_DK : CAROL_PAL[ch])) : RENATO_PAL[ch];
+      fillRect(x + col * scale, y + dy * scale, scale, scale, color);
+    }
+  }
+  if (santaHat) {
+    let hx = x + 3 * scale, hy = y - 3 * scale;
+    fillTriangle(hx, hy + 4 * scale, hx + 8 * scale, hy + 4 * scale, hx + 4 * scale, hy - scale, C_RED);
+    fillRect(hx - 1, hy + 3 * scale, 8 * scale + 2, 2 * scale, C_WHITE);
+    fillCircle(hx + 4 * scale, hy - scale, scale, C_WHITE);
+  }
+}
+
+function drawMiniKid(x, y, isGirl, customShirt = null) {
+  const hair = isGirl ? rgb(120,82,48) : rgb(45,36,32);
+  const skin = rgb(242,200,174);
+  const shirt = customShirt || (isGirl ? C_PINK : C_SKY);
+  fillRoundRect(x + 2, y, 8, 7, 2, skin);
+  fillRect(x + 2, y - 1, 8, 3, hair);
+  if (isGirl) {
+    fillRect(x + 1, y + 1, 2, 7, hair); fillRect(x + 9, y + 1, 2, 7, hair);
+    drawPixel(x + 2, y + 2, rgb(248,224,132)); drawPixel(x + 9, y + 2, rgb(248,224,132));
+  }
+  const eye = isGirl ? rgb(100,220,210) : rgb(25,20,20);
+  drawPixel(x + 4, y + 3, eye); drawPixel(x + 7, y + 3, eye);
+  drawFastHLine(x + 5, y + 5, 2, C_PINK);
+  fillRect(x + 2, y + 7, 8, 6, shirt);
+  fillRect(x + 3, y + 13, 2, 4, rgb(50,75,125));
+  fillRect(x + 7, y + 13, 2, 4, rgb(50,75,125));
+}
+
+function drawChristmasTree(cx, baseY, lit) {
+  fillRect(cx - 3, baseY - 6, 6, 7, C_WOOD);
+  fillTriangle(cx - 18, baseY - 6, cx + 18, baseY - 6, cx, baseY - 26, C_DGREEN);
+  fillTriangle(cx - 14, baseY - 18, cx + 14, baseY - 18, cx, baseY - 36, C_GREEN);
+  fillTriangle(cx - 10, baseY - 29, cx + 10, baseY - 29, cx, baseY - 45, rgb(52,205,92));
+  const tw = (Math.floor(millis() / 300) % 2 === 0);
+  drawSparkle(cx, baseY - 47, lit ? C_GOLD : C_GRAY, (lit && tw) ? 3 : 2);
+  if (lit) {
+    const b1 = tw ? C_RED : C_GOLD, b2 = tw ? C_SKY : C_PINK, b3 = tw ? C_GOLD : C_RED;
+    fillCircle(cx - 7, baseY - 11, 2, b1); fillCircle(cx + 6, baseY - 10, 2, b2);
+    fillCircle(cx, baseY - 17, 2, b3); fillCircle(cx - 5, baseY - 24, 2, b2);
+    fillCircle(cx + 5, baseY - 23, 2, b1); fillCircle(cx, baseY - 33, 2, b3);
+  }
+}
+
+function drawStars(count, maxY, col = C_WHITE) {
+  const sx = [10,26,42,58,76,94,114,18,52,86,108,34];
+  const sy = [8,18,6,14,9,20,11,28,24,30,22,34];
+  const tw = (Math.floor(millis() / 420) % 2 === 0);
+  for (let i = 0; i < count && i < 12; i++) {
+    if (sy[i] < maxY) drawPixel(sx[i], sy[i], ((i % 2 === 0) === tw) ? col : C_DGRAY);
+  }
+}
+
+function drawBuzzBucket(bx, by, popAmt = 5) {
+  drawCircle(bx + 10, by + 2, 11, rgb(170,215,240));
+  const pop = (Math.floor(millis() / 180) % 2 === 0) ? 0 : -1;
+  if (popAmt >= 1) fillCircle(bx + 8, by + 4, 3, C_WHITE);
+  if (popAmt >= 2) fillCircle(bx + 13, by + 4, 3, C_GOLD);
+  if (popAmt >= 3) fillCircle(bx + 5, by + 1 + pop, 3, rgb(255,238,150));
+  if (popAmt >= 4) fillCircle(bx + 15, by + 1 + pop, 3, rgb(255,238,150));
+  if (popAmt >= 5) fillCircle(bx + 10, by - 1 - pop, 3, C_GOLD);
+  fillRoundRect(bx - 1, by + 6, 22, 16, 4, C_WHITE);
+  fillRect(bx - 2, by + 7, 24, 5, C_LIME);
+  fillRect(bx + 4, by + 7, 12, 4, C_WHITE);
+  fillRect(bx + 7, by + 8, 6, 2, C_SKY);
+  fillCircle(bx + 3, by + 14, 2, C_RED);
+  fillRect(bx + 1, by + 18, 18, 4, C_PURPLE);
+}
+
+function drawCarInterior(isNight) {
+  const now = millis();
+  if (isNight) {
+    fillRect(0, 6, 128, 46, C_NIGHT);
+    drawStars(8, 30, C_GOLD);
+    fillCircle(104, 17, 5, C_GOLD); fillCircle(106, 15, 5, C_NIGHT);
+    const p1 = 136 - (Math.floor(now / 28) % 150);
+    const p2 = 136 - ((Math.floor(now / 28) + 75) % 150);
+    drawFastVLine(p1, 28, 24, C_DGRAY); fillCircle(p1, 27, 2, C_WARM);
+    drawFastVLine(p2, 28, 24, C_DGRAY); fillCircle(p2, 27, 2, C_WARM);
+  } else {
+    fillRect(0, 6, 128, 22, rgb(92,170,235));
+    fillRect(0, 28, 128, 14, rgb(245,195,118));
+    fillRect(0, 42, 128, 10, C_DGREEN);
+    const tOff = Math.floor(now / 35) % 32;
+    for (let tx = -tOff; tx < 140; tx += 32) {
+      fillCircle(tx, 39, 7, C_GREEN); fillCircle(tx + 9, 41, 6, C_DGREEN);
+    }
+  }
+  fillRect(0, 0, 128, 8, rgb(22,24,30));
+  fillTriangle(0, 8, 12, 8, 0, 52, rgb(30,34,42));
+  fillTriangle(127, 8, 115, 8, 127, 52, rgb(30,34,42));
+  fillRect(63, 7, 2, 5, C_DGRAY);
+  fillRoundRect(53, 10, 22, 6, 2, rgb(42,46,56));
+  drawRoundRect(53, 10, 22, 6, 2, C_GRAY);
+
+  fillRoundRect(14, 24, 28, 30, 6, rgb(52,56,66));
+  fillRoundRect(86, 24, 28, 30, 6, rgb(52,56,66));
+  fillRoundRect(19, 14, 18, 11, 4, rgb(64,68,78));
+  fillRoundRect(91, 14, 18, 11, 4, rgb(64,68,78));
+
+  const bob = Math.round(Math.sin(now / 320));
+  drawSpriteChar(14, 22 + bob, false, 2, true, false, false, 0, 15);
+  drawSpriteChar(86, 22 - bob, true,  2, true, false, false, 0, 15);
+
+  fillRect(0, 52, 128, 34, rgb(26,28,36));
+  drawFastHLine(0, 52, 128, rgb(75,80,94));
+  fillRoundRect(14, 55, 22, 9, 2, C_BG);
+  drawFastHLine(16, 60, 7, C_GREEN); drawFastHLine(25, 60, 7, C_SKY);
+  drawCircle(25, 67, 12, C_GRAY); drawCircle(25, 67, 11, rgb(92,98,112));
+  fillCircle(25, 67, 3, C_DGRAY); drawFastHLine(14, 67, 22, C_DGRAY);
+}
+
+function drawTongueSelfie() {
+  fillRoundRect(16, 3, 96, 79, 4, C_WHITE);
+  fillRect(20, 7, 88, 63, rgb(175,130,118));
+  // Carol
+  fillRoundRect(24, 15, 36, 48, 12, rgb(118,80,48));
+  fillRoundRect(24, 54, 34, 16, 6, rgb(105,72,58));
+  fillCircle(44, 36, 15, rgb(250,218,196));
+  fillRect(28, 22, 4, 28, rgb(248,224,132));
+  fillRect(54, 20, 3, 18, rgb(248,224,132));
+  drawLine(32, 18, 46, 20, rgb(118,80,48)); drawLine(32, 19, 46, 21, rgb(118,80,48));
+  fillCircle(38, 33, 3, C_WHITE); fillCircle(49, 31, 3, C_WHITE);
+  fillCircle(38, 33, 2, rgb(105,225,210)); fillCircle(49, 31, 2, rgb(105,225,210));
+  drawPixel(38, 33, rgb(20,30,35)); drawPixel(49, 31, rgb(20,30,35));
+  drawFastHLine(35, 28, 6, rgb(95,65,42)); drawFastHLine(46, 26, 6, rgb(95,65,42));
+  fillRoundRect(43, 41, 7, 5, 2, rgb(235,108,138));
+  drawLine(45, 43, 48, 43, rgb(165,55,82));
+  // Renato
+  fillRoundRect(60, 50, 44, 20, 7, rgb(28,32,40));
+  fillRect(88, 52, 7, 18, rgb(56,62,74));
+  fillCircle(76, 24, 15, rgb(46,38,34));
+  fillRoundRect(60, 17, 30, 32, 11, rgb(224,174,138));
+  fillRoundRect(61, 13, 28, 8, 4, rgb(46,38,34));
+  drawFastHLine(64, 25, 7, rgb(35,28,24)); drawFastHLine(76, 25, 7, rgb(35,28,24));
+  fillRect(65, 28, 5, 3, C_WHITE); fillRect(77, 28, 5, 3, C_WHITE);
+  fillRect(66, 28, 2, 3, rgb(30,22,20)); fillRect(78, 28, 2, 3, rgb(30,22,20));
+  fillRoundRect(62, 40, 24, 9, 4, rgb(54,42,36));
+  fillRect(64, 36, 18, 4, rgb(36,28,24));
+  fillRoundRect(67, 40, 8, 5, 2, rgb(238,102,132));
+  drawFastHLine(69, 42, 4, rgb(168,52,78));
+  drawCenter("HOLAMBRA <3", 72, rgb(80,50,65), 1);
+  if (Math.floor(millis() / 350) % 2 === 0) {
+    drawSparkle(24, 12, C_GOLD, 2); drawSparkle(102, 14, C_PINK, 2);
+  }
+}
+
+// Cache de imagens pixel art carregadas
+const photoImgCache = [null, null, null, null];
+function rebuildPhotoImgCache() {
+  for (let i = 0; i < 4; i++) {
+    const p = SITE_CONFIG.rpgPhotos[i];
+    if (p && p.dataUrl) {
+      const im = new Image();
+      im.src = p.dataUrl;
+      photoImgCache[i] = im;
+    } else {
+      photoImgCache[i] = null;
+    }
+  }
+}
+
+let lastPhotoHeartMs = 0;
+function drawRpgPhotoAnimated(slot) {
+  const p = SITE_CONFIG.rpgPhotos[slot];
+  const im = photoImgCache[slot];
+  if (!p || !im || !im.complete) {
+    fillScreen(C_NIGHT);
+    drawCenter("FOTO RPG VAZIA", 46, C_GOLD, 1);
+    drawCenter("Suba no Estudio!", 62, C_GRAY, 1);
+    return;
+  }
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(im, 0, 0, 128, 128);
+  drawRect(0, 0, 128, 128, C_GOLD);
+  drawRect(1, 1, 126, 126, C_BOX);
+
+  const fx = p.fx || 0;
+  const now = millis();
+  if (fx === 0) {
+    const sx = [14,112,22,106,64], sy = [14,18,92,88,10];
+    for (let i = 0; i < 5; i++) {
+      if ((Math.floor(now / 280) + i) % 3 !== 0) drawSparkle(sx[i], sy[i], (i % 2 === 0) ? C_GOLD : C_WHITE, 2);
+    }
+  } else if (fx === 1) {
+    if (now - lastPhotoHeartMs > 650) {
+      lastPhotoHeartMs = now;
+      spawnHeart(rand(14, 114), 108, rand(0, 2) === 0 ? C_HEART : C_PINK);
+    }
+  } else if (fx === 2) {
+    updateAndDrawSnow(126);
+  } else {
+    updateAndDrawSnow(126, C_GOLD, C_PINK);
+  }
+
+  fillRect(2, 112, 124, 14, C_BOX);
+  drawFastHLine(2, 112, 124, C_PINK);
+  drawCenter((p.cap && p.cap.length > 0) ? p.cap.substring(0, 19) : "K1:Prox  BOOT:Ant", 115, p.cap ? C_WHITE : C_GRAY, 1);
+}
+
+// ===================== CAIXA DE DIALOGO & ESCOLHA =====================
+let activeText = "";
+let dlgChars = 0;
+let lastTypeMs = 0;
+let dlgDone = true;
+let demoDialogDoneMs = 0;
+
+function setDialog(txt) {
+  activeText = stripAccents(txt || "");
+  dlgChars = 0;
+  dlgDone = (activeText.length === 0);
+  lastTypeMs = millis();
+  demoDialogDoneMs = dlgDone ? millis() : 0;
+}
+function updateTypewriter() {
+  if (dlgDone) return;
+  const now = millis();
+  while (now - lastTypeMs >= 22 && !dlgDone) {
+    lastTypeMs += 22;
+    dlgChars++;
+    if (dlgChars >= activeText.length) {
+      dlgChars = activeText.length;
+      dlgDone = true;
+      demoDialogDoneMs = now;
+    }
+  }
+}
+function drawDialogBox(raw, shown, showPrompt = true) {
+  fillRoundRect(2, 86, 124, 40, 5, C_BOX);
+  drawRoundRect(2, 86, 124, 40, 5, C_PINK);
+  drawRoundRect(3, 87, 122, 38, 4, C_WHITE);
+
+  const len = raw.length;
+  let pos = 0, lineIdx = 0, printed = 0;
+  const maxCols = 19;
+  while (pos < len && lineIdx < 3) {
+    while (pos < len && raw[pos] === ' ') pos++;
+    let end = Math.min(len, pos + maxCols);
+    if (end < len && raw[end] !== ' ') {
+      let sp = end;
+      while (sp > pos && raw[sp] !== ' ') sp--;
+      if (sp > pos) end = sp;
+    }
+    let lineStr = raw.substring(pos, end);
+    let canShow = Math.min(lineStr.length, Math.max(0, shown - printed));
+    drawText(lineStr.substring(0, canShow), 7, 92 + lineIdx * 10, C_WHITE, 1);
+    printed += lineStr.length + 1;
+    pos = end;
+    lineIdx++;
+  }
+  if (showPrompt && dlgDone) {
+    const bob = (Math.floor(millis() / 320) % 2 === 0) ? 0 : 2;
+    fillTriangle(115, 117 + bob, 121, 117 + bob, 118, 121 + bob, C_GOLD);
+  }
+}
+function drawChoiceBox(title, opt0, opt1, sel) {
+  fillRoundRect(2, 84, 124, 42, 5, C_BOX);
+  drawRoundRect(2, 84, 124, 42, 5, C_GOLD);
+  drawCenter(title, 88, C_WHITE, 1);
+
+  const s0 = (sel === 0), s1 = (sel === 1);
+  fillRoundRect(7, 101, 55, 19, 4, s0 ? C_PINK : C_DGRAY);
+  drawText((s0 ? ">" : " ") + opt0, 11, 107, C_WHITE, 1);
+
+  fillRoundRect(66, 101, 55, 19, 4, s1 ? C_PINK : C_DGRAY);
+  drawText((s1 ? ">" : " ") + opt1, 70, 107, C_WHITE, 1);
+}
+
+// ===================== ESTADOS DO RPG =====================
+const SC_TITLE = 0;
+const SC_CH1_MATCH = 1;
+const SC_CH2A_CROSSWALK = 2;
+const SC_CH2B_STATION = 3;
+const SC_CH3_GARAGE = 4;
+const SC_CH4_HOLAMBRA = 5;
+const SC_CH5_WEDDING = 6;
+const SC_CH6_CINEMA = 7;
+const SC_CH7_ROUTINE = 8;
+const SC_CH8_MOTO_NIGHT = 9;
+const SC_CH9_MEANING = 10;
+const SC_CH10_FUTURE = 11;
+const SC_CH_CUSTOM = 12;      // Cenas extras adicionadas no futuro!
+const SC_CH11_CHRISTMAS = 13;
+const SC_CH12_QUIZ = 14;
+const SC_CH13_GIFT = 15;
+const SC_CH14_SECRET_LETTER = 16;
+const SC_ENDING = 17;
+
+const SCENE_NAMES = [
+  "Titulo", "01. O Match", "02. A Faixa", "03. Estacao", "04. Garagem",
+  "05. Holambra", "06. Casamento", "07. Toy Story 5", "08. Rotina & Torta",
+  "09. Moto & Dengo", "10. Nos Dois", "11. Nosso Futuro", "Extras do Mural",
+  "12. Natal", "13. Quiz Cadeado", "14. Presente", "15. Carta Secreta", "Album Final"
+];
+
+let curScene = SC_TITLE;
+let step = 0;
+let customChapIdx = 0;
+let sceneMs = 0, transMs = 0;
+let demoMode = false;
+let demoStepMs = 0, demoSubMs = 0;
+let toastMsg = "", toastUntil = 0;
+
+// Animacoes e minigames
+let walkX = 14, walkY = 60, wedY = 16, motoX = -26, carolAppX = 8;
+let choiceSel = 0, loveCharge = 0, cookieBites = 0, lastBiteMs = 0;
+let buzzX = 64, pops = [], popScore = 0;
+let motoLane = 1, obsX = 132, obsLane = 0, motoDodged = 0, motoBumpMs = 0;
+let quizIdx = 0, quizSel = 0, quizWrongMs = 0;
+let giftUnlocked = false;
+let pinDigits = [0,0,0,0], pinPos = 0, pinWrongMs = 0, letterScroll = 0, letterFromEnding = false;
+let endingPage = 0, flashMs = 0;
+let letterLines = [];
+
+// Estado dos botoes pressionados (para minigames e rolagem continua)
+const btnDown = { k1: false, k2: false, boot: false };
+
+const QUIZ_QS = [
+  { q1: "Qual nossa palavra", q2: "de emergencia?",    opts: ["Morango", "Amora", "Cereja"],          ans: 1 },
+  { q1: "Classico no carro",  q2: "depois do trampo?", opts: ["Hot roll", "Pizza", "Coxinha"],        ans: 0 },
+  { q1: "Ordem dos nossos",   q2: "futuros filhos?",   opts: ["Alice e Theo", "Theo e Alice", "Ana"], ans: 1 }
+];
+
+function buildLetterLines() {
+  letterLines = [];
+  const clean = stripAccents(SITE_CONFIG.secretLetter.text || "");
+  const paragraphs = clean.split("\n");
+  for (const para of paragraphs) {
+    if (para.trim() === "") { letterLines.push(""); continue; }
+    let p = 0;
+    while (p < para.length && letterLines.length < 140) {
+      while (p < para.length && para[p] === ' ') p++;
+      if (p >= para.length) break;
+      let end = Math.min(para.length, p + 19);
+      if (end < para.length && para[end] !== ' ') {
+        let sp = end;
+        while (sp > p && para[sp] !== ' ') sp--;
+        if (sp > p) end = sp;
+      }
+      letterLines.push(para.substring(p, end).trim());
+      p = end;
+    }
+  }
+  if (letterLines.length === 0) letterLines.push("(Carta vazia)");
+}
+
+function showToast(msg, dur = 1400) { toastMsg = msg; toastUntil = millis() + dur; }
+function resetPopcornGame() {
+  buzzX = 64; popScore = 0; pops = [];
+  for (let i = 0; i < 4; i++) pops.push({ x: rand(16, 112), y: -rand(8, 90), sp: 1.45 + i * 0.25 });
+}
+function resetMotoGame() {
+  motoLane = 1; obsX = 134; obsLane = rand(0, 2); motoDodged = 0; motoBumpMs = 0;
+}
+function resetPinInput() { pinDigits = [0,0,0,0]; pinPos = 0; pinWrongMs = 0; }
+
+function updateCompanionUI() {
+  const st = document.getElementById("compStatus");
+  const hi = document.getElementById("compHint");
+  const bk = document.getElementById("btnSendKey");
+  if (!st) return;
+  if (curScene === SC_CH13_GIFT && step === 0) {
+    st.textContent = "ELA CHEGOU NO PRESENTE!";
+    hi.textContent = "O chaveiro dela esta esperando a outra metade. Clique em Enviar Chave agora!";
+    bk.classList.add("glow");
+  } else if (curScene === SC_CH13_GIFT && step >= 1) {
+    st.textContent = "Presente liberado! <3";
+    hi.textContent = "Os dois chaveiros se conectaram perfeitamente.";
+    bk.classList.remove("glow");
+  } else {
+    st.textContent = "Chaveiro Dele pronto!";
+    hi.textContent = "Na hora do presente fechado, clique em Enviar Chave. Voce tambem pode mandar coracoes a qualquer hora.";
+    bk.classList.remove("glow");
+  }
+}
+
+function applySceneStep(s, st) {
+  // Pula SC_CH_CUSTOM se nao houver cenas extras cadastradas
+  if (s === SC_CH_CUSTOM && (!SITE_CONFIG.extraChapters || SITE_CONFIG.extraChapters.length === 0)) {
+    s = (curScene > SC_CH_CUSTOM) ? SC_CH10_FUTURE : SC_CH11_CHRISTMAS;
+    st = 0;
+  }
+
+  const changedScene = (s !== curScene);
+  curScene = s;
+  step = st;
+  const now = millis();
+  if (changedScene) { sceneMs = now; transMs = now; }
+  demoStepMs = now; demoSubMs = now;
+  choiceSel = 0;
+
+  switch (s) {
+    case SC_TITLE: setDialog(""); break;
+    case SC_CH1_MATCH:
+      if (st === 0) setDialog("07/11/24. Tudo comecou num match no Tinder...");
+      else if (st === 1) setDialog('Eu mandei: "oiii"');
+      else if (st === 2) setDialog('Ela respondeu: "Oii"');
+      else if (st === 3) setDialog('Eu: "vc ia ser uma advogada mt gata pqp kkk"');
+      else if (st === 4) setDialog("Fomos pro Whats pq sou low profile sem rede.");
+      else setDialog("Sem rede social nenhuma... mas me achou gato!");
+      break;
+    case SC_CH2A_CROSSWALK:
+      if (st === 0) { walkX = 14; walkY = 60; setDialog("08/12/24. Eu ia cruzar reto, mas ela puxou!"); }
+      else if (st < 5) setDialog("Aperte K1 pra dar a volta ate a faixa...");
+      else setDialog("Toda a volta so pra ir na faixa! Me apaixonei.");
+      break;
+    case SC_CH2B_STATION:
+      if (st === 0) setDialog("Depois do sorvete, estacao antiga de Louveira.");
+      else setDialog("Celular tocando sem parar e nos nem ai. Casa.");
+      break;
+    case SC_CH3_GARAGE:
+      if (st === 0) setDialog("Sem carro ou moto, so Uber e a pe. Mas eu sabia.");
+      else if (st === 1) setDialog("");
+      else setDialog("30/12/24. Na sua garagem, o melhor sim da vida.");
+      break;
+    case SC_CH4_HOLAMBRA:
+      if (st === 0) setDialog("Holambra! Nossa 1a viagem longe sozinhos.");
+      else if (st === 1) setDialog("Voce tava tao linda naquele campo de girassois.");
+      else { flashMs = now; setDialog("E claro, nossa careta oficial nao podia faltar!"); }
+      break;
+    case SC_CH5_WEDDING:
+      if (st === 0) { wedY = 16; setDialog("Casamento da sua irma! Aperte K1 pra entrar."); }
+      else if (st === 1) setDialog("Entramos juntos com todos olhando pra nos dois.");
+      else setDialog("Voce tava perfeita nesse vestido azul, amor.");
+      break;
+    case SC_CH6_CINEMA:
+      if (st === 0) setDialog("Cinema com sua irma pra ver o novo Toy Story!");
+      else if (st === 1) setDialog("Sei q vc ama desde crianca. Ate o balde do Buzz!");
+      else if (st === 2) setDialog("");
+      else if (st === 3) { resetPopcornGame(); setDialog(""); }
+      else setDialog("Balde cheio! Amo cada passeio com voce.");
+      break;
+    case SC_CH7_ROUTINE:
+      if (st === 0) setDialog("Hot roll do Tauste no carro quase toda semana...");
+      else if (st === 1) { cookieBites = 0; setDialog("Torta de cookies do meu tio! K1 pra morder!"); }
+      else if (st === 2) setDialog("Voce ama tanto ela q da gosto ver seu sorriso!");
+      else if (st === 3) setDialog("Colando figurinha, doces no Halloween e risadas.");
+      else setDialog("E o simples q eu amo: secar seu cabelo e cuidar.");
+      break;
+    case SC_CH8_MOTO_NIGHT:
+      if (st === 0) { motoX = -26; setDialog("A noite apos o trampo, pego a moto pra te ver."); }
+      else if (st === 1) setDialog("");
+      else if (st === 2) { resetMotoGame(); setDialog(""); }
+      else if (st === 3) setDialog("So pra fofocar, dar beijinho no seu pescoco...");
+      else setDialog("...e ficar de dengo antes de ir pra casa.");
+      break;
+    case SC_CH9_MEANING:
+      if (st === 0) { carolAppX = 8; setDialog("Aperte K1 pra vir ate mim..."); }
+      else if (st < 3) setDialog("Mais um passo ate mim...");
+      else if (st === 3) setDialog("A gente se achou quando eu mais precisava de vc.");
+      else if (st === 4) setDialog("Amo seus olhos, seu jeito e crianca interior.");
+      else if (st === 5) setDialog("Sua coragem e carinho me fazem ser melhor.");
+      else setDialog("Com voce eu me sinto amado e seguro demais.");
+      break;
+    case SC_CH10_FUTURE:
+      if (st === 0) setDialog("Vejo o futuro nos seus olhos. Nosso ap, casar...");
+      else setDialog("...o Theo primeiro, depois a Alice. Pra sempre.");
+      break;
+    case SC_CH_CUSTOM: {
+      const ch = SITE_CONFIG.extraChapters[customChapIdx];
+      const lines = (ch && ch.lines && ch.lines.length) ? ch.lines : [ch ? ch.title : "Memoria especial"];
+      setDialog(lines[constrain(st, 0, lines.length - 1)]);
+      break;
+    }
+    case SC_CH11_CHRISTMAS:
+      if (st === 0) { loveCharge = 0; setDialog("Aperte K1 rapido pra acender nosso Natal!"); }
+      else if (st === 1) setDialog("Feliz Natal, amor! Eu te amo.");
+      else setDialog("Obrigado por existir e me fazer tao feliz.");
+      break;
+    case SC_CH12_QUIZ:
+      if (st === 0) { quizIdx = 0; quizSel = 0; quizWrongMs = 0; setDialog("Antes do presente... destrave nosso cadeado!"); }
+      else if (st === 1) { quizSel = 0; quizWrongMs = 0; setDialog(""); }
+      else setDialog("Acertou tudo! Voce me conhece direitinho <3");
+      break;
+    case SC_CH13_GIFT:
+      if (st === 0) { giftUnlocked = false; setDialog("Falta a outra metade! Use o Chaveiro Dele."); }
+      else { giftUnlocked = true; setDialog("Aprovado! Pode abrir seu presente de verdade!"); }
+      break;
+    case SC_CH14_SECRET_LETTER:
+      if (st === 0) setDialog("");
+      else if (st === 1) { resetPinInput(); setDialog(""); }
+      else { letterScroll = 0; setDialog(""); }
+      break;
+    case SC_ENDING:
+      endingPage = 0; letterFromEnding = false; setDialog("");
+      break;
+  }
+
+  const badge = document.getElementById("sceneBadge");
+  if (badge) {
+    badge.textContent = (s === SC_CH_CUSTOM && SITE_CONFIG.extraChapters[customChapIdx])
+      ? SITE_CONFIG.extraChapters[customChapIdx].title.substring(0, 18)
+      : SCENE_NAMES[s];
+  }
+  updateCompanionUI();
+  highlightChapterGrid();
+}
+
+// ===================== CONTROLES (K1, K2, BOOT) =====================
+function getValidPhotoSlots() {
+  const arr = [];
+  for (let i = 0; i < 4; i++) if (SITE_CONFIG.rpgPhotos[i] && SITE_CONFIG.rpgPhotos[i].dataUrl) arr.push(i);
+  return arr;
+}
+
+function handleBack() {
+  if (curScene === SC_TITLE) return;
+  if (curScene === SC_CH6_CINEMA && step === 3) { applySceneStep(SC_CH7_ROUTINE, 0); return; }
+  if (curScene === SC_CH8_MOTO_NIGHT && step === 2) { applySceneStep(SC_CH8_MOTO_NIGHT, 3); return; }
+  if (curScene === SC_CH14_SECRET_LETTER) {
+    if (step === 2) {
+      if (letterFromEnding) { curScene = SC_ENDING; letterFromEnding = false; demoSubMs = millis(); updateCompanionUI(); }
+      else applySceneStep(SC_ENDING, 0);
+      return;
+    }
+    if (step === 1) {
+      if (pinPos > 0) { pinPos--; return; }
+      if (letterFromEnding) { curScene = SC_ENDING; letterFromEnding = false; }
+      else applySceneStep(SC_CH14_SECRET_LETTER, 0);
+      return;
+    }
+  }
+  if (curScene === SC_ENDING) {
+    const total = 1 + getValidPhotoSlots().length + 1;
+    endingPage = (endingPage > 0) ? endingPage - 1 : total - 1;
+    demoSubMs = millis();
+    return;
+  }
+  if (curScene === SC_CH_CUSTOM) {
+    if (step > 0) { applySceneStep(SC_CH_CUSTOM, step - 1); return; }
+    if (customChapIdx > 0) { customChapIdx--; applySceneStep(SC_CH_CUSTOM, 0); return; }
+    applySceneStep(SC_CH10_FUTURE, 0);
+    return;
+  }
+  if (step > 0) {
+    if (curScene === SC_CH12_QUIZ && step === 1 && quizIdx > 0) { quizIdx--; quizSel = 0; demoSubMs = millis(); return; }
+    applySceneStep(curScene, step - 1);
+  } else {
+    applySceneStep(curScene - 1, 0);
+  }
+}
+
+function handleAdvance() {
+  if (!dlgDone) {
+    dlgChars = activeText.length;
+    dlgDone = true;
+    demoDialogDoneMs = millis();
+    return;
+  }
+  switch (curScene) {
+    case SC_TITLE: applySceneStep(SC_CH1_MATCH, 0); break;
+    case SC_CH1_MATCH:
+      if (step < 5) applySceneStep(SC_CH1_MATCH, step + 1);
+      else applySceneStep(SC_CH2A_CROSSWALK, 0);
+      break;
+    case SC_CH2A_CROSSWALK:
+      if (step < 5) {
+        applySceneStep(SC_CH2A_CROSSWALK, step + 1);
+        if (step === 3) spawnHeart(62, 16, C_PINK);
+        if (step === 5) spawnHeart(96, 52, C_HEART);
+      } else applySceneStep(SC_CH2B_STATION, 0);
+      break;
+    case SC_CH2B_STATION:
+      if (step === 0) { spawnHeart(62, 34, C_HEART); applySceneStep(SC_CH2B_STATION, 1); }
+      else applySceneStep(SC_CH3_GARAGE, 0);
+      break;
+    case SC_CH3_GARAGE:
+      if (step === 0) applySceneStep(SC_CH3_GARAGE, 1);
+      else if (step === 1) {
+        spawnHeart(62, 26, C_HEART); spawnHeart(50, 32, C_PINK); spawnHeart(74, 32, C_GOLD);
+        applySceneStep(SC_CH3_GARAGE, 2);
+      } else applySceneStep(SC_CH4_HOLAMBRA, 0);
+      break;
+    case SC_CH4_HOLAMBRA:
+      if (step < 2) applySceneStep(SC_CH4_HOLAMBRA, step + 1);
+      else applySceneStep(SC_CH5_WEDDING, 0);
+      break;
+    case SC_CH5_WEDDING:
+      if (step === 0) { spawnHeart(20, 44, C_PINK); spawnHeart(108, 44, C_GOLD); applySceneStep(SC_CH5_WEDDING, 1); }
+      else if (step === 1) { spawnHeart(64, 24, C_SKY); applySceneStep(SC_CH5_WEDDING, 2); }
+      else applySceneStep(SC_CH6_CINEMA, 0);
+      break;
+    case SC_CH6_CINEMA:
+      if (step === 0) { spawnHeart(64, 30, C_GOLD); applySceneStep(SC_CH6_CINEMA, 1); }
+      else if (step === 1) applySceneStep(SC_CH6_CINEMA, 2);
+      else if (step === 2) {
+        if (choiceSel === 0) applySceneStep(SC_CH6_CINEMA, 3);
+        else applySceneStep(SC_CH7_ROUTINE, 0);
+      } else if (step === 4) applySceneStep(SC_CH7_ROUTINE, 0);
+      break;
+    case SC_CH7_ROUTINE:
+      if (step === 0) applySceneStep(SC_CH7_ROUTINE, 1);
+      else if (step === 1) {
+        cookieBites++; lastBiteMs = millis();
+        spawnBurst(82, 62, true);
+        if (cookieBites >= 8) {
+          spawnHeart(96, 20, C_HEART); spawnHeart(76, 30, C_GOLD);
+          applySceneStep(SC_CH7_ROUTINE, 2);
+        }
+      } else if (step < 4) {
+        if (step === 3) spawnHeart(64, 24, C_PINK);
+        applySceneStep(SC_CH7_ROUTINE, step + 1);
+      } else applySceneStep(SC_CH8_MOTO_NIGHT, 0);
+      break;
+    case SC_CH8_MOTO_NIGHT:
+      if (step === 0) applySceneStep(SC_CH8_MOTO_NIGHT, 1);
+      else if (step === 1) {
+        if (choiceSel === 0) applySceneStep(SC_CH8_MOTO_NIGHT, 2);
+        else applySceneStep(SC_CH8_MOTO_NIGHT, 3);
+      } else if (step === 3) {
+        spawnHeart(58, 22, C_HEART); spawnHeart(70, 26, C_PINK);
+        applySceneStep(SC_CH8_MOTO_NIGHT, 4);
+      } else if (step === 4) applySceneStep(SC_CH9_MEANING, 0);
+      break;
+    case SC_CH9_MEANING:
+      if (step < 6) {
+        applySceneStep(SC_CH9_MEANING, step + 1);
+        if (step === 3) spawnHeart(62, 24, C_HEART);
+      } else applySceneStep(SC_CH10_FUTURE, 0);
+      break;
+    case SC_CH10_FUTURE:
+      if (step === 0) { spawnHeart(26, 48, C_SKY); spawnHeart(98, 48, C_PINK); applySceneStep(SC_CH10_FUTURE, 1); }
+      else {
+        customChapIdx = 0;
+        applySceneStep(SC_CH_CUSTOM, 0);
+      }
+      break;
+    case SC_CH_CUSTOM: {
+      const ch = SITE_CONFIG.extraChapters[customChapIdx];
+      const totalL = (ch && ch.lines && ch.lines.length) ? ch.lines.length : 1;
+      if (step + 1 < totalL) applySceneStep(SC_CH_CUSTOM, step + 1);
+      else if (customChapIdx + 1 < SITE_CONFIG.extraChapters.length) {
+        customChapIdx++;
+        applySceneStep(SC_CH_CUSTOM, 0);
+      } else applySceneStep(SC_CH11_CHRISTMAS, 0);
+      break;
+    }
+    case SC_CH11_CHRISTMAS:
+      if (step === 0) {
+        loveCharge++;
+        spawnHeart(64, 42, (loveCharge % 2 === 0) ? C_HEART : C_GOLD);
+        if (loveCharge >= 10) { spawnBurst(64, 40, false); applySceneStep(SC_CH11_CHRISTMAS, 1); }
+      } else if (step === 1) applySceneStep(SC_CH11_CHRISTMAS, 2);
+      else applySceneStep(SC_CH12_QUIZ, 0);
+      break;
+    case SC_CH12_QUIZ:
+      if (step === 0) applySceneStep(SC_CH12_QUIZ, 1);
+      else if (step === 1) {
+        if (quizSel === QUIZ_QS[quizIdx].ans) {
+          spawnHeart(64, 24, C_GREEN);
+          quizIdx++; quizSel = 0; quizWrongMs = 0; demoSubMs = millis();
+          if (quizIdx >= 3) { spawnBurst(64, 40, false); applySceneStep(SC_CH12_QUIZ, 2); }
+        } else quizWrongMs = millis();
+      } else applySceneStep(SC_CH13_GIFT, 0);
+      break;
+    case SC_CH13_GIFT:
+      if (step === 0) {
+        showToast("Use Chaveiro Dele!");
+      } else applySceneStep(SC_CH14_SECRET_LETTER, 0);
+      break;
+    case SC_CH14_SECRET_LETTER:
+      if (step === 0) {
+        if (choiceSel === 0) applySceneStep(SC_CH14_SECRET_LETTER, 1);
+        else applySceneStep(SC_ENDING, 0);
+      } else if (step === 1) {
+        pinDigits[pinPos] = (pinDigits[pinPos] + 1) % 10;
+      } else if (step === 2) {
+        if (letterScroll > 0) letterScroll--;
+        demoSubMs = millis();
+      }
+      break;
+    case SC_ENDING: {
+      const total = 1 + getValidPhotoSlots().length + 1;
+      if (endingPage === total - 1) {
+        letterFromEnding = true;
+        applySceneStep(SC_CH14_SECRET_LETTER, 1);
+      } else {
+        endingPage = (endingPage + 1) % total;
+        demoSubMs = millis();
+      }
+      break;
+    }
+  }
+}
+
+function handleK2Press() {
+  if (curScene === SC_CH14_SECRET_LETTER && step === 2) {
+    const maxS = Math.max(0, letterLines.length - 9);
+    if (letterScroll < maxS) letterScroll++;
+    demoSubMs = millis();
+    return;
+  }
+  const inBinary = (curScene === SC_CH3_GARAGE && step === 1) ||
+                   (curScene === SC_CH6_CINEMA && step === 2) ||
+                   (curScene === SC_CH8_MOTO_NIGHT && step === 1) ||
+                   (curScene === SC_CH14_SECRET_LETTER && step === 0);
+  if (inBinary) { choiceSel = (choiceSel + 1) % 2; return; }
+  if (curScene === SC_CH12_QUIZ && step === 1) { quizSel = (quizSel + 1) % 3; return; }
+  if (curScene === SC_CH14_SECRET_LETTER && step === 1) {
+    if (pinPos < 3) pinPos++;
+    else {
+      const entered = pinDigits.join("");
+      if (entered === String(SITE_CONFIG.secretLetter.pin || "3012")) {
+        spawnHeart(64, 40, C_HEART);
+        applySceneStep(SC_CH14_SECRET_LETTER, 2);
+      } else {
+        resetPinInput();
+        pinWrongMs = millis();
+      }
+    }
+    return;
+  }
+  spawnHeart(rand(24, 104), 76, C_PINK);
+  spawnHeart(rand(24, 104), 82, C_HEART);
+}
+
+function triggerCompanionKey() {
+  if (curScene === SC_CH13_GIFT && step === 0) {
+    spawnBurst(64, 46, false);
+    applySceneStep(SC_CH13_GIFT, 1);
+    showToast("CHAVE RECEBIDA!");
+  } else {
+    spawnHeart(64, 42, C_GOLD);
+    showToast("Sinal enviado!");
+  }
+}
+function triggerCompanionHeart() {
+  spawnHeart(rand(24, 104), 76, C_HEART);
+  spawnHeart(rand(24, 104), 84, C_PINK);
+  spawnHeart(64, 70, C_GOLD);
+}
+function openSecretFromBar() {
+  letterFromEnding = false;
+  applySceneStep(SC_CH14_SECRET_LETTER, 1);
+}
+function toggleDemoMode() {
+  demoMode = !demoMode;
+  demoStepMs = millis(); demoSubMs = millis();
+  demoDialogDoneMs = dlgDone ? millis() : 0;
+  document.getElementById("btnDemoTop").textContent = demoMode ? "Demo: ON" : "Demo: OFF";
+  document.getElementById("btnDemoTop").classList.toggle("active", demoMode);
+  document.getElementById("btnDemoInline").textContent = demoMode ? "Modo Demo: ON" : "Modo Demo: OFF";
+  showToast(demoMode ? "DEMO: ON" : "DEMO: OFF");
+}
+
+// ===================== MOTOR DEMO AUTOMATICA =====================
+function runAutoDemo() {
+  if (!demoMode) return;
+  const now = millis();
+  switch (curScene) {
+    case SC_TITLE:
+      if (now - demoStepMs >= 3000) handleAdvance();
+      break;
+    case SC_CH2A_CROSSWALK:
+      if (step === 0) { if (dlgDone && now - demoDialogDoneMs >= 2200) handleAdvance(); }
+      else if (step >= 1 && step <= 4) { if (now - demoStepMs >= 850) handleAdvance(); }
+      else { if (dlgDone && now - demoDialogDoneMs >= 2400) handleAdvance(); }
+      break;
+    case SC_CH3_GARAGE:
+      if (step === 0) { if (dlgDone && now - demoDialogDoneMs >= 2300 && now - sceneMs >= 2300) handleAdvance(); }
+      else if (step === 1) {
+        if (choiceSel === 0 && now - demoStepMs >= 950) { choiceSel = 1; demoSubMs = now; }
+        else if (choiceSel === 1 && now - demoSubMs >= 1000) handleAdvance();
+      } else { if (dlgDone && now - demoDialogDoneMs >= 2500) handleAdvance(); }
+      break;
+    case SC_CH4_HOLAMBRA:
+      if (dlgDone && now - demoDialogDoneMs >= (step === 2 ? 3500 : 2200)) handleAdvance();
+      break;
+    case SC_CH6_CINEMA:
+      if (step === 2) { if (now - demoStepMs >= 1200) { choiceSel = 0; handleAdvance(); } }
+      else if (step !== 3 && dlgDone && now - demoDialogDoneMs >= 2200) handleAdvance();
+      break;
+    case SC_CH7_ROUTINE:
+      if (step === 1) {
+        if (dlgDone && now - demoSubMs >= 340 && now - demoStepMs >= 900) { demoSubMs = now; handleAdvance(); }
+      } else if (dlgDone && now - demoDialogDoneMs >= 2300) handleAdvance();
+      break;
+    case SC_CH8_MOTO_NIGHT:
+      if (step === 0) { if (dlgDone && motoX >= 60 && now - demoDialogDoneMs >= 1600) handleAdvance(); }
+      else if (step === 1) { if (now - demoStepMs >= 1200) { choiceSel = 0; handleAdvance(); } }
+      else if (step !== 2 && dlgDone && now - demoDialogDoneMs >= 2400) handleAdvance();
+      break;
+    case SC_CH9_MEANING:
+      if (step <= 2) { if (now - demoStepMs >= 1150) handleAdvance(); }
+      else if (dlgDone && now - demoDialogDoneMs >= 2400) handleAdvance();
+      break;
+    case SC_CH11_CHRISTMAS:
+      if (step === 0) {
+        if (dlgDone && now - demoSubMs >= 200 && now - demoStepMs >= 850) { demoSubMs = now; handleAdvance(); }
+      } else if (dlgDone && now - demoDialogDoneMs >= 2400) handleAdvance();
+      break;
+    case SC_CH12_QUIZ:
+      if (step === 1) {
+        const ans = QUIZ_QS[quizIdx].ans;
+        if (quizSel !== ans) { if (now - demoSubMs >= 680) { demoSubMs = now; quizSel = (quizSel + 1) % 3; } }
+        else if (now - demoSubMs >= 900) { demoSubMs = now; handleAdvance(); }
+      } else if (dlgDone && now - demoDialogDoneMs >= 2200) handleAdvance();
+      break;
+    case SC_CH13_GIFT:
+      if (step === 0) { if (now - demoStepMs >= 3200) triggerCompanionKey(); }
+      else if (dlgDone && now - demoDialogDoneMs >= 3000) handleAdvance();
+      break;
+    case SC_CH14_SECRET_LETTER:
+      if (step === 0) {
+        if (!SITE_CONFIG.secretLetter.demoShowLetter) {
+          if (choiceSel === 0 && now - demoStepMs >= 850) { choiceSel = 1; demoSubMs = now; }
+          else if (choiceSel === 1 && now - demoSubMs >= 850) handleAdvance();
+        } else if (now - demoStepMs >= 1300) { choiceSel = 0; handleAdvance(); }
+      } else if (step === 1) {
+        const pinStr = String(SITE_CONFIG.secretLetter.pin || "3012");
+        const tgt = constrain(parseInt(pinStr[pinPos] || "0", 10), 0, 9);
+        if (pinDigits[pinPos] !== tgt) {
+          if (now - demoSubMs >= 200) { demoSubMs = now; pinDigits[pinPos] = (pinDigits[pinPos] + 1) % 10; }
+        } else if (now - demoSubMs >= 420) {
+          demoSubMs = now;
+          if (pinPos < 3) pinPos++;
+          else { spawnHeart(64, 40, C_HEART); applySceneStep(SC_CH14_SECRET_LETTER, 2); }
+        }
+      } else {
+        const maxS = Math.max(0, letterLines.length - 9);
+        if (maxS === 0) { if (now - demoStepMs >= 3800) applySceneStep(SC_ENDING, 0); }
+        else if (letterScroll === 0) { if (now - demoStepMs >= 1500) { letterScroll = 1; demoSubMs = now; } }
+        else if (letterScroll < maxS) { if (now - demoSubMs >= 850) { letterScroll++; demoSubMs = now; } }
+        else if (now - demoSubMs >= 2200) applySceneStep(SC_ENDING, 0);
+      }
+      break;
+    case SC_ENDING: {
+      const nSlots = getValidPhotoSlots().length;
+      const waitMs = (endingPage === 0) ? 4200 : 3500;
+      if (now - demoSubMs >= waitMs) {
+        demoSubMs = now;
+        if (endingPage < nSlots) endingPage++;
+        else applySceneStep(SC_TITLE, 0);
+      }
+      break;
+    }
+    default:
+      if (dlgDone && now - demoDialogDoneMs >= 2300) handleAdvance();
+      break;
+  }
+}
+
+// ===================== RENDERIZACAO DE TODAS AS CENAS =====================
+function renderTitle() {
+  fillScreen(C_NIGHT);
+  drawStars(10, 50, C_GOLD);
+  drawChristmasTree(104, 108, true); drawChristmasTree(22, 108, true);
+  drawCenter("NOSSA HISTORIA", 8, C_GOLD, 1);
+  drawCenter(demoMode ? "Demo Automatica" : "Edicao de Natal", 20, C_PINK, 1);
+  const bob = Math.round(1.5 * Math.sin(millis() / 450));
+  drawSpriteChar(34, 48 + bob, true, 2, true, false, true);
+  drawSpriteChar(66, 46 + bob, false, 2, true, false, true);
+  drawHeart(64, 42 + Math.round(2 * Math.sin(millis() / 280)), 4, C_HEART);
+  updateAndDrawSnow(128);
+  if (Math.floor(millis() / 500) % 2 === 0) {
+    fillRoundRect(12, 108, 104, 15, 4, C_BOX);
+    drawRoundRect(12, 108, 104, 15, 4, C_PINK);
+    drawCenter(demoMode ? "Iniciando Demo..." : "[K1] Comecar", 112, C_WHITE, 1);
+  }
+}
+
+function renderCh1Match() {
+  fillScreen(rgb(18,14,28));
+  fillRect(0, 0, 128, 15, step >= 4 ? C_WA_GREEN : rgb(220,55,105));
+  drawCenter(step >= 4 ? "WHATSAPP <3" : "07/11/24 - MATCH!", 4, C_WHITE, 1);
+  if (step === 0) {
+    const sep = Math.max(0, 20 - Math.floor((millis() - sceneMs) / 40));
+    const wf = sep > 0 && (Math.floor(millis() / 120) % 2 === 0);
+    drawSpriteChar(34 - sep, 30, true, 2, sep === 0, wf);
+    drawSpriteChar(66 + sep, 28, false, 2, sep === 0, wf);
+    if (sep === 0) {
+      drawHeart(64, 26, 4 + (Math.floor(millis() / 240) % 2), C_HEART);
+      drawSparkle(40, 24, C_GOLD, 2); drawSparkle(88, 24, C_GOLD, 2);
+    }
+  } else if (step <= 3) {
+    if (step >= 1) { fillRoundRect(68, 20, 54, 15, 5, C_CHAT_BLUE); drawText("oiii", 82, 24, C_WHITE, 1); }
+    if (step >= 2) { fillRoundRect(6, 39, 50, 15, 5, C_PINK); drawText("Oii", 19, 43, C_WHITE, 1); }
+    if (step >= 3) {
+      fillRoundRect(20, 58, 102, 24, 5, C_CHAT_BLUE);
+      drawText("advogada mt gata", 25, 62, C_WHITE, 1);
+      drawText("pqp kkkkkkk", 25, 72, C_WHITE, 1);
+    }
+  } else {
+    fillRoundRect(8, 20, 112, 62, 8, rgb(18,42,28));
+    const bob = Math.round(1.5 * Math.sin(millis() / 360));
+    drawSpriteChar(34, 30 + bob, true, 2, true);
+    drawSpriteChar(66, 28 - bob, false, 2, true);
+    drawHeart(64, 26, 4 + (Math.floor(millis() / 260) % 2), C_GREEN);
+    if (step === 5) { drawSparkle(24, 28, C_GOLD, 2); drawSparkle(104, 28, C_GOLD, 2); }
+  }
+  drawDialogBox(activeText, dlgChars);
+}
+
+function renderCh2ACrosswalk() {
+  fillRect(0, 0, 128, 86, C_ASPHALT);
+  fillRect(0, 0, 28, 86, C_SIDEWALK); fillRect(100, 0, 28, 86, C_SIDEWALK);
+  fillRect(0, 62, 8, 20, C_WOOD);
+  for (let y = 26; y < 84; y += 12) fillRect(63, y, 2, 6, C_GOLD);
+  for (let x = 32; x < 96; x += 10) fillRect(x, 8, 6, 16, C_WHITE);
+  const px = [14,14,14,56,102,102], py = [60,36,12,10,14,56];
+  const idx = constrain(step, 0, 5);
+  walkX += (px[idx] - walkX) * 0.18;
+  walkY += (py[idx] - walkY) * 0.18;
+  const moving = (Math.abs(px[idx] - walkX) > 1.2 || Math.abs(py[idx] - walkY) > 1.2);
+  const w = moving && (Math.floor(millis() / 130) % 2 === 0);
+  for (let i = 0; i < idx; i++) drawLine(px[i] + 7, py[i] + 10, px[i + 1] + 7, py[i + 1] + 10, C_PINK);
+  if (step === 0) {
+    drawSpriteChar(32, 60, false, 1); drawSpriteChar(12, 60, true, 1);
+    const b = (Math.floor(millis() / 250) % 2 === 0) ? 0 : -2;
+    fillRoundRect(14, 44 + b, 10, 12, 2, C_GOLD);
+    drawText("!", 17, 46 + b, C_BG, 1);
+  } else {
+    drawSpriteChar(Math.floor(walkX) - 5, Math.floor(walkY), true, 1, step === 5, w);
+    drawSpriteChar(Math.floor(walkX) + 8, Math.floor(walkY), false, 1, step === 5, w);
+  }
+  drawDialogBox(activeText, dlgChars);
+}
+
+function renderCh2BStation() {
+  fillRect(0, 0, 128, 28, C_SUNSET1); fillRect(0, 28, 128, 24, C_SUNSET2); fillRect(0, 52, 128, 34, C_SUNSET3);
+  fillCircle(24, 46, 10, C_GOLD);
+  fillRect(8, 24, 112, 50, C_BRICK); fillRect(4, 20, 120, 6, rgb(92,38,28));
+  for (let i = 0; i < 3; i++) {
+    const ax = 20 + i * 32;
+    fillRect(ax, 38, 20, 36, rgb(42,26,36)); fillCircle(ax + 10, 38, 10, rgb(42,26,36));
+  }
+  fillRect(36, 26, 56, 9, C_WHITE); drawCenter("LOUVEIRA", 27, C_BG, 1);
+  fillRect(0, 74, 128, 12, C_DGRAY); drawFastHLine(0, 80, 128, C_GRAY);
+  const bob = Math.round(Math.sin(millis() / 420));
+  drawSpriteChar(36, 38 + bob, true, 2, true); drawSpriteChar(66, 36 + bob, false, 2, true);
+  fillTriangle(31, 62 + bob, 37, 62 + bob, 34, 70 + bob, C_WARM); fillCircle(34, 60 + bob, 4, C_PINK);
+  const vib = (Math.floor(millis() / 65) % 2 === 0) ? -1 : 1;
+  const px = 104 + vib, py = 6;
+  fillRoundRect(px, py, 16, 22, 3, C_DGRAY); fillRect(px + 2, py + 3, 12, 14, C_GREEN);
+  drawText("!!", px + 4, py + 6, C_WHITE, 1);
+  if (Math.floor(millis() / 200) % 2 === 0) {
+    drawLine(px - 3, py + 4, px - 6, py + 2, C_GOLD); drawLine(px - 3, py + 12, px - 6, py + 14, C_GOLD);
+  }
+  drawMiniHeart(60, 30 + Math.round(2 * Math.sin(millis() / 320)), C_HEART);
+  drawDialogBox(activeText, dlgChars);
+}
+
+function renderCh3Garage() {
+  fillScreen(C_NIGHT); drawStars(8, 22, C_WHITE);
+  fillRect(14, 22, 100, 56, rgb(82,76,86)); fillRect(24, 34, 80, 44, rgb(56,54,64));
+  for (let y = 40; y < 78; y += 7) drawFastHLine(24, y, 80, rgb(42,40,50));
+  fillCircle(64, 27, 3, C_GOLD); drawCircle(64, 27, (Math.floor(millis() / 350) % 2 === 0) ? 6 : 7, rgb(120,105,55));
+  fillRect(0, 76, 128, 10, C_DGRAY);
+  const dt = millis() - sceneMs;
+  if (step === 0 && dt < 2200) {
+    const carX = -28 + Math.floor(dt * 164 / 2200);
+    fillRoundRect(carX, 62, 28, 12, 3, C_BG); drawRoundRect(carX, 62, 28, 12, 3, C_WHITE);
+    fillRect(carX + 5, 57, 16, 6, C_SKY); fillCircle(carX + 6, 74, 3, C_GRAY); fillCircle(carX + 22, 74, 3, C_GRAY);
+  }
+  const bob = (step === 2) ? Math.round(2 * Math.abs(Math.sin(millis() / 220))) : 0;
+  drawSpriteChar(34, 38 - bob, true, 2, step === 2); drawSpriteChar(66, 36 - bob, false, 2, step === 2);
+  if (step === 1) drawChoiceBox("Namora comigo? <3", "SIM", "CERTEZA", choiceSel);
+  else {
+    if (step === 2) drawHeart(64, 28, 5 + (Math.floor(millis() / 220) % 2), C_HEART);
+    drawDialogBox(activeText, dlgChars);
+  }
+}
+
+function drawSunflower(x, y, sway) {
+  drawLine(x, y, x + sway, y - 14, C_DGREEN);
+  fillCircle(x + sway, y - 15, 5, C_GOLD); fillCircle(x + sway, y - 15, 2, C_WOOD);
+}
+function renderCh4Holambra() {
+  if (step === 2) {
+    if (millis() - flashMs < 240) { fillScreen(C_WHITE); return; }
+    fillScreen(rgb(26,20,38)); drawTongueSelfie(); drawDialogBox(activeText, dlgChars); return;
+  }
+  fillRect(0, 0, 128, 46, C_SKY); fillCircle(106, 16, 9, C_GOLD);
+  const cx = (Math.floor(millis() / 110) % 148) - 20;
+  fillCircle(cx, 16, 6, C_WHITE); fillCircle(cx + 7, 14, 7, C_WHITE); fillCircle(cx + 14, 16, 5, C_WHITE);
+  fillRect(0, 46, 128, 40, C_GREEN);
+  const sway = Math.round(2 * Math.sin(millis() / 420));
+  for (let x = 8; x < 126; x += 16) drawSunflower(x, 56, sway);
+  const off = (step === 0) ? -12 : 0;
+  const w = (step === 0) && (Math.floor(millis() / 200) % 2 === 0);
+  drawSpriteChar(34 + off, 38, true, 2, true, w); drawSpriteChar(64 + off, 36, false, 2, true, w);
+  for (let x = 14; x < 126; x += 22) drawSunflower(x, 84, -sway);
+  if (step === 1) drawMiniHeart(60, 26 + Math.round(2 * Math.sin(millis() / 300)), C_HEART);
+  drawDialogBox(activeText, dlgChars);
+}
+
+function renderCh5Wedding() {
+  fillRect(0, 0, 128, 30, rgb(92,168,220)); fillRect(0, 30, 128, 56, C_DGREEN);
+  fillTriangle(48, 28, 80, 28, 26, 86, rgb(202,180,152));
+  fillTriangle(80, 28, 102, 86, 26, 86, rgb(202,180,152));
+  fillRect(42, 10, 44, 4, C_WOOD); fillRect(42, 14, 3, 22, C_WOOD); fillRect(83, 14, 3, 22, C_WOOD);
+  fillTriangle(45, 14, 56, 14, 45, 34, C_WHITE); fillTriangle(83, 14, 72, 14, 83, 34, C_WHITE);
+  fillRect(4, 0, 6, 86, rgb(120,88,62)); fillRect(118, 0, 6, 86, rgb(120,88,62));
+  fillTriangle(0, 0, 34, 0, 10, 16, C_GREEN); fillTriangle(128, 0, 94, 0, 118, 16, C_GREEN);
+  drawLine(8, 10, 64, 18, C_DGRAY); drawLine(64, 18, 120, 10, C_DGRAY);
+  const tw = (Math.floor(millis() / 320) % 2 === 0);
+  const lx = [20,40,64,88,108], ly = [12,15,18,15,12];
+  for (let i = 0; i < 5; i++) fillCircle(lx[i], ly[i], 2, ((i % 2 === 0) === tw) ? C_GOLD : C_WARM);
+  for (let i = 0; i < 2; i++) {
+    const gy = 48 + i * 18;
+    fillCircle(18, gy, 4, rgb(228,188,160)); fillRect(14, gy + 4, 8, 9, i === 0 ? rgb(45,50,72) : rgb(165,92,120));
+    fillCircle(110, gy, 4, rgb(228,188,160)); fillRect(106, gy + 4, 8, 9, i === 0 ? rgb(70,95,130) : rgb(190,145,90));
+  }
+  fillCircle(30, 76, 3, C_WHITE); fillCircle(98, 76, 3, C_WHITE);
+  const targetY = (step === 0) ? 18 : 38;
+  wedY += (targetY - wedY) * 0.12;
+  const wf = (Math.abs(targetY - wedY) > 1) && (Math.floor(millis() / 150) % 2 === 0);
+  drawSpriteChar(35, Math.floor(wedY), false, 2, step >= 1, wf, false, 1);
+  drawSpriteChar(65, Math.floor(wedY), true,  2, step >= 1, wf, false, 1);
+  if (step >= 1) {
+    drawMiniHeart(61, Math.floor(wedY) - 6 + Math.round(2 * Math.sin(millis() / 300)), C_HEART);
+    updateAndDrawSnow(86, C_WHITE, C_GOLD);
+  }
+  drawDialogBox(activeText, dlgChars);
+}
+
+function renderCh6Cinema() {
+  fillScreen(rgb(12,10,22));
+  if (step === 3) {
+    if (demoMode) {
+      let bestIdx = -1, bestY = -100;
+      for (let i = 0; i < pops.length; i++) if (pops[i].y > bestY && pops[i].y < 108) { bestY = pops[i].y; bestIdx = i; }
+      if (bestIdx >= 0) {
+        const diff = pops[bestIdx].x - buzzX;
+        if (diff > 2.5) buzzX = Math.min(114, buzzX + 3.4);
+        else if (diff < -2.5) buzzX = Math.max(14, buzzX - 3.4);
+      }
+    } else {
+      if (btnDown.k1) buzzX = Math.max(14, buzzX - 3.6);
+      if (btnDown.k2) buzzX = Math.min(114, buzzX + 3.6);
+    }
+    fillRect(8, 2, 112, 16, C_SKY); drawCenter("TOY STORY 5", 6, C_GOLD, 1);
+    drawText("Pipocas: " + popScore + "/8", 4, 22, C_WHITE, 1);
+    drawText(demoMode ? "AUTO" : "B:Pula", 86, 22, demoMode ? C_GOLD : C_GRAY, 1);
+    for (let i = 0; i < pops.length; i++) {
+      pops[i].y += pops[i].sp;
+      if (pops[i].y >= 92 && pops[i].y <= 112 && Math.abs(pops[i].x - buzzX) < 16) {
+        popScore++;
+        pops[i] = { x: rand(14, 114), y: 18 - rand(0, 35), sp: 1.6 + popScore * 0.14 };
+        spawnHeart(buzzX, 88, C_GOLD);
+        if (popScore >= 8) { spawnBurst(64, 52, false); applySceneStep(SC_CH6_CINEMA, 4); return; }
+      } else if (pops[i].y > 126) {
+        pops[i] = { x: rand(14, 114), y: 18 - rand(0, 35), sp: 1.5 + rand(0, 4) * 0.2 };
+      }
+      if (pops[i].y > 18) {
+        const px = Math.floor(pops[i].x), py = Math.floor(pops[i].y);
+        fillCircle(px, py, 3, rgb(255,238,150)); fillCircle(px + 2, py - 1, 2, C_WHITE);
+      }
+    }
+    drawBuzzBucket(Math.floor(buzzX) - 10, 96, Math.min(5, 1 + Math.floor(popScore / 2)));
+    drawCenter(demoMode ? "Piloto Automatico!" : "K1:<  K2:>  BOOT:Pular", 120, C_GRAY, 1);
+    return;
+  }
+
+  fillRect(12, 3, 104, 40, C_DGRAY); fillRect(14, 5, 100, 36, C_SKY);
+  const nOff = Math.floor(millis() / 130) % 100;
+  const nx1 = 18 + (nOff % 76), nx2 = 18 + ((nOff + 48) % 76);
+  fillCircle(nx1, 16, 6, C_WHITE); fillCircle(nx1 + 6, 15, 5, C_WHITE);
+  fillCircle(nx2, 30, 5, C_WHITE); fillCircle(nx2 + 5, 29, 4, C_WHITE);
+  drawCenter("TOY", 7, C_GOLD, 1); fillRect(42, 16, 44, 10, C_RED);
+  drawCenter("STORY", 17, C_GOLD, 1); drawCenter("5", 28, C_GOLD, 1);
+  for (let i = 0; i < 3; i++) {
+    const sx = 10 + i * 38;
+    fillRoundRect(sx, 50, 32, 34, 5, rgb(34,34,46)); drawRoundRect(sx, 50, 32, 34, 5, rgb(56,56,72));
+  }
+  const bob = Math.round(Math.sin(millis() / 360));
+  if (step === 0) {
+    drawSpriteChar(12, 46 + bob, false, 2, true, false, false, 0, 14);
+    drawSpriteChar(50, 46 - bob, true,  2, true, false, false, 0, 14);
+    drawMiniKid(96, 58 + bob, true, rgb(235,65,130));
+    drawMiniHeart(44, 46, C_PINK);
+  } else {
+    drawSpriteChar(6,  46 + bob, false, 2, true, false, false, 0, 14);
+    drawSpriteChar(38, 46 - bob, true,  2, true, false, false, 0, 14);
+    drawMiniKid(104, 56 + bob, true, rgb(235,65,130));
+    drawBuzzBucket(76, 60, 5);
+  }
+  if (step === 2) drawChoiceBox("Pega-pipoca do Buzz?", "JOGAR", "PULAR", choiceSel);
+  else drawDialogBox(activeText, dlgChars);
+}
+
+function renderCh7Routine() {
+  const now = millis();
+  if (step === 0) {
+    drawCarInterior(true);
+    fillRoundRect(46, 56, 40, 22, 3, rgb(20,20,26)); drawRoundRect(46, 56, 40, 22, 3, C_WHITE);
+    for (let i = 0; i < 4; i++) {
+      const rx = 52 + i * 9;
+      fillCircle(rx, 63, 3, rgb(218,134,52)); fillCircle(rx, 63, 1, C_PINK);
+    }
+    const lift = (Math.floor(now / 450) % 2 === 0) ? 0 : -4;
+    drawLine(76, 46 + lift, 61, 59 + lift, C_WARM); drawLine(80, 48 + lift, 62, 61 + lift, C_WARM);
+    const st = Math.floor(now / 180) % 4;
+    drawPixel(54, 52 - st, C_WHITE); drawPixel(68, 53 - ((st + 2) % 4), C_WHITE);
+    drawText("TAUSTE", 49, 69, C_RED, 1);
+  } else if (step === 1 || step === 2) {
+    drawCarInterior(false);
+    fillRoundRect(44, 64, 20, 14, 3, C_TEAL); drawRoundRect(44, 64, 20, 14, 3, C_WHITE);
+    fillRect(46, 66, 16, 4, rgb(58,140,155));
+    const rem = (step === 1) ? Math.max(0, 8 - cookieBites) : 0;
+    if (rem > 0) {
+      const sh = (now - lastBiteMs < 140) ? ((Math.floor(now / 35) % 2 === 0) ? -2 : 2) : 0;
+      const tx = 70 + sh, h = Math.max(5, rem * 3), ty = 78 - h, halfW = Math.max(4, Math.floor((rem * 13) / 8));
+      fillTriangle(tx + 12 - halfW, 78, tx + 12 + halfW, 78, tx + 12, ty, C_COOKIE);
+      drawTriangle(tx + 12 - halfW, 78, tx + 12 + halfW, 78, tx + 12, ty, C_WOOD);
+      if (h > 8) {
+        fillRect(tx + 12 - halfW + 2, 74, Math.max(4, halfW * 2 - 4), 3, C_CHOC);
+        fillCircle(tx + 12, ty + Math.floor(h / 2), 1, C_CHOC);
+        fillCircle(tx + 10, ty + h - 6, 2, C_CHOC);
+        fillCircle(tx + 15, ty + h - 7, 1, C_CHOC);
+      }
+    } else {
+      fillCircle(78, 76, 1, C_COOKIE); fillCircle(83, 77, 1, C_CHOC); fillCircle(88, 75, 1, C_COOKIE);
+    }
+    if (step === 1) {
+      drawRoundRect(44, 54, 56, 7, 2, C_WHITE);
+      const bw = mapVal(constrain(cookieBites, 0, 8), 0, 8, 0, 52);
+      if (bw > 0) fillRoundRect(46, 56, bw, 3, 1, C_GOLD);
+      if (now - lastBiteMs < 360 && cookieBites > 0) drawCenter((cookieBites % 2 === 0) ? "MHM! <3" : "NHAC!", 40, C_GOLD, 1);
+    } else {
+      drawMiniHeart(96, 14 + Math.round(1.5 * Math.sin(now / 240)), C_HEART);
+      drawSparkle(80, 62, C_GOLD, 2);
+    }
+  } else if (step === 3) {
+    fillScreen(rgb(24,18,42));
+    fillRoundRect(8, 14, 24, 34, 3, C_GOLD); drawRoundRect(8, 14, 24, 34, 3, C_WHITE);
+    fillRect(11, 22, 18, 12, C_RED);
+    const sh = Math.floor(now / 120) % 22;
+    drawLine(9 + sh, 16, 9, 16 + sh, C_WHITE);
+    fillCircle(108, 34, 12, rgb(245,120,20)); fillRect(106, 18, 4, 5, C_GREEN);
+    const glow = (Math.floor(now / 260) % 2 === 0) ? C_GOLD : C_WARM;
+    fillTriangle(102, 31, 106, 31, 104, 28, glow); fillTriangle(110, 31, 114, 31, 112, 28, glow);
+    drawFastHLine(103, 38, 10, glow);
+    const hop = Math.round(2 * Math.abs(Math.sin(now / 280)));
+    drawSpriteChar(34, 38 - hop, true, 2, true); drawSpriteChar(64, 36 - hop, false, 2, true);
+    drawMiniHeart(60, 24 - hop, C_PINK);
+  } else {
+    fillRect(0, 0, 128, 86, C_ROOM);
+    fillCircle(18, 22, (Math.floor(now / 420) % 2 === 0) ? 12 : 14, rgb(94,62,44));
+    fillTriangle(12, 24, 24, 24, 18, 14, C_WARM); fillRect(17, 24, 2, 14, C_GRAY);
+    fillRoundRect(20, 64, 88, 22, 5, rgb(110,76,98));
+    drawSpriteChar(36, 34, true, 2, true); drawSpriteChar(72, 30, false, 2, true);
+    fillRect(62, 46, 10, 5, C_GRAY); fillRect(68, 51, 3, 6, C_DGRAY);
+    const ph = Math.floor(now / 140) % 3;
+    for (let i = 0; i < 3; i++) {
+      const wx = 58 - ((i + ph) % 3) * 4;
+      drawPixel(wx, 47 + (i % 2) * 2, C_WHITE); drawPixel(wx - 1, 48 + (i % 2) * 2, C_WARM);
+    }
+    drawHeart(64, 22 + Math.round(2 * Math.sin(now / 300)), 4, C_PINK);
+  }
+  drawDialogBox(activeText, dlgChars);
+}
+
+function drawMiniMoto(mx, my, riding) {
+  const vib = riding ? ((Math.floor(millis() / 60) % 2 === 0) ? 0 : -1) : 0;
+  fillTriangle(mx + 25, my + 6 + vib, mx + 42, my + 2 + vib, mx + 42, my + 14 + vib, rgb(90,86,48));
+  if (riding) {
+    const sm = Math.floor(millis() / 120) % 8;
+    fillCircle(mx - 4 - sm, my + 12 - Math.floor(sm / 2), 2, C_GRAY);
+  }
+  fillCircle(mx + 5, my + 14, 5, C_BG); drawCircle(mx + 5, my + 14, 5, C_GRAY);
+  fillCircle(mx + 22, my + 14, 5, C_BG); drawCircle(mx + 22, my + 14, 5, C_GRAY);
+  fillRoundRect(mx + 5, my + 6 + vib, 17, 6, 2, C_RED);
+  drawLine(mx + 18, my + 6 + vib, mx + 22, my + 1 + vib, C_WHITE);
+  fillCircle(mx + 24, my + 6 + vib, 2, C_GOLD);
+  drawSpriteChar(mx + 5, my - 10 + vib, false, 1, !riding, false);
+}
+
+function renderCh8MotoNight() {
+  const now = millis();
+  if (step === 2) {
+    if (demoMode) {
+      if (obsX < 84 && obsX > 16 && motoLane === obsLane) motoLane = 1 - obsLane;
+    } else {
+      if (btnDown.k1) motoLane = 0;
+      if (btnDown.k2) motoLane = 1;
+    }
+    fillRect(0, 0, 128, 48, C_NIGHT); drawStars(10, 36, C_GOLD);
+    fillCircle(18, 14, 5, C_GOLD); fillCircle(20, 12, 5, C_NIGHT);
+    drawText("Ate voce: " + motoDodged + "/5", 32, 6, C_WHITE, 1);
+    drawRoundRect(32, 18, 86, 8, 3, C_WHITE);
+    const pw = mapVal(constrain(motoDodged, 0, 5), 0, 5, 0, 82);
+    if (pw > 0) fillRoundRect(34, 20, pw, 4, 2, C_PINK);
+    fillRect(0, 48, 128, 66, C_ASPHALT);
+    const dash = Math.floor(now / 18) % 20;
+    for (let x = -dash; x < 128; x += 20) fillRect(x, 80, 10, 2, C_GOLD);
+
+    obsX -= (2.8 + motoDodged * 0.25);
+    const oy = (obsLane === 0) ? 58 : 92;
+    fillTriangle(obsX, oy + 12, obsX + 10, oy + 12, obsX + 5, oy, rgb(250,130,20));
+    drawFastHLine(obsX + 2, oy + 7, 6, C_WHITE);
+
+    if (obsX < 34 && obsX > 10 && obsLane === motoLane && now - motoBumpMs > 600) {
+      motoBumpMs = now; obsX = 136; obsLane = rand(0, 2);
+    } else if (obsX < -12) {
+      motoDodged++; obsX = 136; obsLane = rand(0, 2);
+      spawnHeart(26, 48, C_PINK);
+      if (motoDodged >= 5) { spawnBurst(64, 52, false); applySceneStep(SC_CH8_MOTO_NIGHT, 3); return; }
+    }
+    const my = (motoLane === 0) ? 56 : 90;
+    if (now - motoBumpMs < 350) drawCenter("Opa!", 34, C_GOLD, 1);
+    drawMiniMoto(12, my, true);
+    fillRect(0, 114, 128, 14, C_BOX);
+    drawCenter(demoMode ? "Piloto Automatico!" : "K1:^  K2:v  BOOT:Pular", 117, C_GRAY, 1);
+    return;
+  }
+
+  if (step === 0 || step === 1) {
+    fillRect(0, 0, 128, 70, C_NIGHT); drawStars(10, 40, C_GOLD);
+    fillCircle(18, 16, 6, C_GOLD); fillCircle(20, 14, 6, C_NIGHT);
+    fillRect(96, 38, 30, 32, rgb(138,112,126)); fillTriangle(92, 38, 128, 38, 111, 22, C_BRICK);
+    fillRect(102, 46, 10, 10, C_GOLD); drawFastVLine(107, 46, 10, C_WOOD); drawFastHLine(102, 51, 10, C_WOOD);
+    fillRect(116, 52, 7, 18, C_WOOD);
+    drawMiniHeart(108, 12 + Math.round(2 * Math.sin(now / 320)), C_PINK);
+    fillRect(0, 70, 128, 16, C_ASPHALT);
+    for (let x = 4; x < 126; x += 16) fillRect(x, 77, 8, 2, C_GOLD);
+    if (motoX < 62) motoX += 1.4;
+    drawMiniMoto(Math.floor(motoX), 56, motoX < 61.5);
+    if (step === 1) drawChoiceBox("Pilotar ate sua casa?", "JOGAR", "PULAR", choiceSel);
+    else drawDialogBox(activeText, dlgChars);
+  } else {
+    fillRect(0, 0, 128, 86, C_ROOM);
+    fillCircle(108, 18, 12, rgb(84,56,72)); fillCircle(108, 18, 4, C_WARM);
+    fillRoundRect(16, 22, 96, 36, 10, rgb(188,188,198)); drawRoundRect(16, 22, 96, 36, 10, C_GRAY);
+    const lean = (step === 3) ? Math.round(4 * (0.5 + 0.5 * Math.sin(now / 360))) : 4;
+    drawSpriteChar(34, 24, true, 2, true, false, false, 0, 14);
+    drawSpriteChar(66 - lean, 22, false, 2, true, false, false, 0, 14);
+    fillRoundRect(14, 50, 100, 36, 8, rgb(52,78,122));
+    for (let i = 0; i < 4; i++) {
+      const gx = 18 + i * 24;
+      fillTriangle(gx, 86, gx + 12, 54, gx + 24, 86, rgb(132,142,160));
+      drawLine(gx, 86, gx + 12, 54, C_WHITE); drawLine(gx + 12, 54, gx + 24, 86, C_WHITE);
+    }
+    if (step === 3) {
+      if (lean >= 3) { fillRoundRect(42, 6, 44, 13, 4, C_PINK); drawCenter("muak <3", 9, C_WHITE, 1); }
+      else { fillRoundRect(18, 6, 44, 13, 4, C_WHITE); drawText("fofoca", 24, 9, C_BG, 1); }
+    } else {
+      drawHeart(62, 14, 5 + (Math.floor(now / 260) % 2), C_HEART);
+      drawSparkle(30, 16, C_GOLD, 2); drawSparkle(92, 16, C_PINK, 2);
+    }
+    drawDialogBox(activeText, dlgChars);
+  }
+}
+
+function renderCh9Meaning() {
+  const prog = constrain(step, 0, 3);
+  const bgCols = [rgb(24,28,38), rgb(28,24,48), rgb(36,22,58), rgb(46,22,68)];
+  fillRect(0, 0, 128, 86, bgCols[prog]);
+  if (prog >= 1) drawStars(prog * 4, 44, (prog >= 3) ? C_GOLD : C_WHITE);
+  if (prog >= 3) {
+    const ar = 26 + (Math.floor(millis() / 320) % 3);
+    drawCircle(64, 52, ar, rgb(120,62,110)); drawCircle(64, 52, ar + 8, rgb(78,42,86));
+  }
+  const tgtX = 8 + prog * 10;
+  carolAppX += (tgtX - carolAppX) * 0.16;
+  const mov = Math.abs(tgtX - carolAppX) > 1;
+  drawSpriteChar(Math.floor(carolAppX), 38, true, 2, prog >= 3, mov && (Math.floor(millis() / 140) % 2 === 0));
+  drawSpriteChar(68, 36, false, 2, prog >= 3);
+  if (prog >= 3) drawHeart(64, 24 + Math.round(2 * Math.sin(millis() / 300)), 4, C_HEART);
+  drawDialogBox(activeText, dlgChars);
+}
+
+function renderCh10Future() {
+  fillRect(0, 0, 128, 56, C_NIGHT2); drawStars(8, 36, C_GOLD); fillRect(0, 56, 128, 30, C_DGREEN);
+  fillRect(6, 16, 30, 50, rgb(64,68,92)); drawRect(6, 16, 30, 50, C_GRAY);
+  for (let r = 0; r < 4; r++)
+    for (let c = 0; c < 2; c++)
+      fillRect(11 + c * 12, 22 + r * 10, 7, 6, ((r + c) % 2 === 0) ? C_GOLD : rgb(90,95,115));
+  drawSpriteChar(42, 38, true, 2, true); drawSpriteChar(70, 36, false, 2, true);
+  const rb = Math.round(1.5 * Math.sin(millis() / 300));
+  drawCircle(68, 22 + rb, 5, C_GOLD); drawCircle(68, 22 + rb, 4, C_GOLD); fillCircle(68, 16 + rb, 2, C_SKY);
+  if (Math.floor(millis() / 300) % 2 === 0) drawSparkle(68, 14 + rb, C_WHITE, 2);
+  if (step >= 1) {
+    const kh = Math.round(1.5 * Math.abs(Math.sin(millis() / 260)));
+    drawMiniKid(28, 60 - kh, false); drawMiniKid(102, 60 - kh, true);
+    drawMiniHeart(31, 48 + rb, C_SKY); drawMiniHeart(105, 48 - rb, C_PINK);
+  }
+  drawDialogBox(activeText, dlgChars);
+}
+
+// Renderizador das CENAS EXTRAS adicionadas no futuro!
+function renderChCustom() {
+  const ch = SITE_CONFIG.extraChapters[customChapIdx] || { title: "Nova Memoria", date: "", bg: "night" };
+  const bg = ch.bg || "night";
+  const now = millis();
+  if (bg === "car") {
+    drawCarInterior(false);
+  } else if (bg === "sunset") {
+    fillRect(0, 0, 128, 28, C_SUNSET1); fillRect(0, 28, 128, 24, C_SUNSET2); fillRect(0, 52, 128, 34, C_SUNSET3);
+    fillCircle(98, 36, 10, C_GOLD);
+    fillRect(0, 68, 128, 18, C_DGREEN);
+  } else if (bg === "garden") {
+    fillRect(0, 0, 128, 44, C_SKY); fillCircle(104, 15, 8, C_GOLD);
+    fillRect(0, 44, 128, 42, C_GREEN);
+    const sway = Math.round(2 * Math.sin(now / 420));
+    for (let x = 10; x < 124; x += 20) drawSunflower(x, 82, sway);
+  } else if (bg === "beach") {
+    fillRect(0, 0, 128, 38, C_SKY); fillCircle(104, 14, 8, C_GOLD);
+    fillRect(0, 38, 128, 24, rgb(28,132,208));
+    const wv = Math.floor(now / 260) % 8;
+    for (let x = 4 + wv; x < 120; x += 18) drawFastHLine(x, 48, 8, C_WHITE);
+    fillRect(0, 62, 128, 24, rgb(238,208,142));
+  } else if (bg === "room") {
+    fillRect(0, 0, 128, 86, C_ROOM);
+    fillCircle(20, 20, 11, rgb(94,62,44)); fillCircle(20, 20, 4, C_WARM);
+    fillRoundRect(16, 62, 96, 24, 6, rgb(110,76,98));
+  } else {
+    fillRect(0, 0, 128, 86, C_NIGHT); drawStars(12, 46, C_GOLD);
+    fillCircle(20, 16, 6, C_GOLD); fillCircle(22, 14, 6, C_NIGHT);
+    fillRect(0, 72, 128, 14, C_DGREEN);
+  }
+
+  if (bg !== "car") {
+    const bob = Math.round(1.5 * Math.sin(now / 420));
+    drawSpriteChar(34, 38 + bob, true, 2, true);
+    drawSpriteChar(66, 36 + bob, false, 2, true);
+    drawHeart(64, 24 - bob, 4, C_HEART);
+  }
+  if (bg === "snow") updateAndDrawSnow(86);
+
+  // Etiqueta superior com titulo/data
+  fillRoundRect(4, 3, 120, 13, 3, C_BOX);
+  drawCenter((ch.date ? ch.date + " - " : "") + (ch.title || "").substring(0, 14), 6, C_GOLD, 1);
+  drawDialogBox(activeText, dlgChars);
+}
+
+function renderCh11Christmas() {
+  fillScreen(C_NIGHT); drawStars(8, 32, C_GOLD);
+  if (step === 0) {
+    drawChristmasTree(18, 82, loveCharge >= 5); drawChristmasTree(110, 82, loveCharge >= 5);
+    const pulse = (loveCharge > 0 && (Math.floor(millis() / Math.max(90, 340 - loveCharge * 25)) % 2 === 0)) ? 1 : 0;
+    drawHeart(64, 34, 10 + Math.floor(loveCharge / 2) + pulse, loveCharge === 0 ? C_DGRAY : (loveCharge < 10 ? C_PINK : C_HEART));
+    drawRoundRect(24, 68, 80, 10, 4, C_WHITE);
+    const w = mapVal(constrain(loveCharge, 0, 10), 0, 10, 0, 76);
+    if (w > 0) fillRoundRect(26, 70, w, 6, 2, C_HEART);
+  } else {
+    drawChristmasTree(104, 82, true);
+    const bob = Math.round(1.5 * Math.sin(millis() / 380));
+    drawSpriteChar(22, 38 + bob, true, 2, true, false, true);
+    drawSpriteChar(54, 36 + bob, false, 2, true, false, true);
+    drawHeart(52, 26 - bob, 4, C_HEART);
+  }
+  updateAndDrawSnow(86);
+  drawDialogBox(activeText, dlgChars);
+}
+
+function renderCh12Quiz() {
+  fillScreen(C_NIGHT2); drawStars(8, 28, C_GOLD);
+  if (step === 0 || step === 2) {
+    const open = (step === 2), cx = 64, cy = 44, lift = open ? -7 : 0;
+    drawCircle(cx, cy - 12 + lift, 11, C_GRAY); drawCircle(cx, cy - 12 + lift, 10, C_WHITE);
+    if (open) fillRect(cx + 2, cy - 16 + lift, 12, 12, C_NIGHT2);
+    fillRoundRect(cx - 17, cy - 6, 34, 28, 5, open ? C_GREEN : C_GOLD);
+    drawRoundRect(cx - 17, cy - 6, 34, 28, 5, C_WHITE);
+    fillCircle(cx, cy + 5, 4, C_BOX); fillRect(cx - 2, cy + 7, 4, 8, C_BOX);
+    if (open) { drawSparkle(36, 24, C_GOLD, 2); drawSparkle(92, 24, C_PINK, 2); }
+    drawDialogBox(activeText, dlgChars); return;
+  }
+  drawCenter("QUIZ DO CADEADO", 4, C_GOLD, 1);
+  for (let i = 0; i < 3; i++) {
+    const lx = 36 + i * 24;
+    const col = (i < quizIdx) ? C_GREEN : (i === quizIdx ? C_GOLD : C_DGRAY);
+    fillRoundRect(lx, 15, 14, 10, 3, col); drawRect(lx + 3, 11, 8, 4, col);
+  }
+  const q = QUIZ_QS[quizIdx];
+  drawCenter(q.q1, 30, C_WHITE, 1); drawCenter(q.q2, 40, C_PINK, 1);
+  for (let i = 0; i < 3; i++) {
+    const oy = 54 + i * 19, sel = (i === quizSel);
+    fillRoundRect(10, oy, 108, 16, 4, sel ? C_PINK : C_BOX);
+    drawRoundRect(10, oy, 108, 16, 4, sel ? C_WHITE : C_DGRAY);
+    drawText((sel ? "> " : "  ") + q.opts[i], 16, oy + 4, C_WHITE, 1);
+  }
+  if (millis() - quizWrongMs < 1100 && quizWrongMs > 0) {
+    fillRoundRect(14, 111, 100, 15, 4, C_RED); drawCenter("Errou! Tenta dnv", 115, C_WHITE, 1);
+  } else drawCenter(demoMode ? "Destravando..." : "K2:Troca  K1:Confirma", 116, C_GRAY, 1);
+}
+
+function renderCh13Gift() {
+  fillScreen(C_NIGHT); drawStars(8, 32, C_GOLD);
+  drawChristmasTree(18, 82, true); drawChristmasTree(110, 82, true);
+  const open = (step >= 1);
+  const sh = open ? 0 : ((Math.floor(millis() / 80) % 2 === 0) ? -2 : 2);
+  const gx = 46 + sh, gy = 40;
+  fillRoundRect(gx, gy, 36, 30, 3, C_RED);
+  fillRect(gx + 15, gy, 6, 30, C_GOLD); fillRect(gx, gy + 12, 36, 6, C_GOLD);
+  const lidY = open ? gy - 18 : gy - 5;
+  fillRoundRect(gx - 2, lidY, 40, 8, 2, C_RED); fillRect(gx + 15, lidY, 6, 8, C_GOLD);
+  drawCircle(gx + 14, lidY - 3, 4, C_GOLD); drawCircle(gx + 22, lidY - 3, 4, C_GOLD);
+  if (!open) {
+    const r = 6 + (Math.floor(millis() / 160) % 14);
+    drawCircle(64, 24, r, C_SKY); fillCircle(64, 24, 3, C_GOLD);
+  } else {
+    drawHeart(64, 32, 6, C_PINK); drawSparkle(44, 24, C_GOLD, 2); drawSparkle(84, 24, C_SKY, 2);
+  }
+  updateAndDrawSnow(86);
+  drawDialogBox(activeText, dlgChars);
+}
+
+function renderCh14SecretLetter() {
+  if (step === 0) {
+    fillScreen(C_PARCH); drawStars(8, 30, C_GOLD); drawCenter("CARTA SECRETA", 8, C_GOLD, 1);
+    const bob = Math.round(2 * Math.sin(millis() / 360));
+    fillRoundRect(26, 28 + bob, 76, 46, 5, rgb(242,228,206)); drawRoundRect(26, 28 + bob, 76, 46, 5, C_GOLD);
+    drawLine(27, 29 + bob, 64, 54 + bob, rgb(180,155,130)); drawLine(101, 29 + bob, 64, 54 + bob, rgb(180,155,130));
+    drawHeart(64, 52 + bob, 5, C_HEART);
+    drawChoiceBox("Abrir carta? (Senha)", "ABRIR", "PULAR", choiceSel);
+    return;
+  }
+  if (step === 1) {
+    fillScreen(C_NIGHT); drawCenter("SENHA DA CARTA", 10, C_GOLD, 1); drawMiniHeart(61, 24, C_PINK);
+    for (let i = 0; i < 4; i++) {
+      const bx = 12 + i * 28, sel = (i === pinPos);
+      fillRoundRect(bx, 42, 22, 32, 5, sel ? C_BOX : rgb(20,24,48));
+      drawRoundRect(bx, 42, 22, 32, 5, sel ? C_PINK : C_DGRAY);
+      drawText(String(pinDigits[i]), bx + 6, 51, sel ? C_GOLD : C_WHITE, 2);
+    }
+    if (millis() - pinWrongMs < 1100 && pinWrongMs > 0) drawCenter("Senha incorreta!", 86, C_RED, 1);
+    else drawCenter(demoMode ? "Digitando senha..." : "K1: +num   K2: prox", 86, C_WHITE, 1);
+    drawCenter("BOOT: voltar", 106, C_GRAY, 1);
+    return;
+  }
+  fillScreen(C_PARCH);
+  fillRect(0, 0, 128, 15, C_BOX); drawFastHLine(0, 15, 128, C_PINK);
+  drawCenter("CARTA SECRETA <3", 4, C_GOLD, 1);
+  const vis = 9, maxS = Math.max(0, letterLines.length - vis);
+  letterScroll = constrain(letterScroll, 0, maxS);
+  for (let i = 0; i < vis; i++) {
+    const idx = letterScroll + i;
+    if (idx >= letterLines.length) break;
+    drawText(letterLines[idx], 5, 20 + i * 10, C_WHITE, 1);
+  }
+  drawRect(122, 18, 4, 92, C_DGRAY);
+  if (maxS > 0) {
+    const th = Math.max(12, Math.floor((90 * vis) / letterLines.length));
+    const ty = 19 + Math.floor(((90 - th) * letterScroll) / maxS);
+    fillRect(123, ty, 2, th, C_PINK);
+  } else fillRect(123, 19, 2, 90, C_PINK);
+  fillRect(0, 114, 128, 14, C_BOX); drawFastHLine(0, 114, 128, C_PINK);
+  drawCenter("K1:^ K2:v BOOT:Sair", 117, C_GOLD, 1);
+}
+
+let lastEndHeartMs = 0;
+function renderEnding() {
+  const slots = getValidPhotoSlots();
+  const totalPages = 1 + slots.length + 1;
+  endingPage = constrain(endingPage, 0, totalPages - 1);
+  if (endingPage >= 1 && endingPage <= slots.length) {
+    drawRpgPhotoAnimated(slots[endingPage - 1]); return;
+  }
+  if (endingPage === totalPages - 1) {
+    fillScreen(C_PARCH); drawStars(10, 40, C_GOLD); drawCenter("CARTA SECRETA", 10, C_GOLD, 1);
+    const bob = Math.round(2 * Math.sin(millis() / 360));
+    fillRoundRect(26, 30 + bob, 76, 46, 5, rgb(242,228,206)); drawRoundRect(26, 30 + bob, 76, 46, 5, C_GOLD);
+    drawLine(27, 31 + bob, 64, 56 + bob, rgb(180,155,130)); drawLine(101, 31 + bob, 64, 56 + bob, rgb(180,155,130));
+    drawHeart(64, 54 + bob, 5, C_HEART);
+    drawCenter("[K1] Abrir c/ senha", 92, C_WHITE, 1); drawCenter("[BOOT] Voltar album", 108, C_GRAY, 1);
+    return;
+  }
+  fillScreen(C_NIGHT); drawStars(10, 40, C_GOLD); drawChristmasTree(108, 76, true);
+  drawCenter("FELIZ NATAL, AMOR!", 5, C_GOLD, 1);
+  const bob = Math.round(1.5 * Math.sin(millis() / 480));
+  const wink = (Math.floor(millis() / 3200) % 4 === 0);
+  drawSpriteChar(16, 29 + bob, true, 2, wink, false, true);
+  drawSpriteChar(48, 27 + bob, false, 2, wink, false, true);
+  drawHeart(46, 20 + Math.round(2 * Math.sin(millis() / 300)), 4, C_HEART);
+  if (millis() - lastEndHeartMs > 2400) {
+    lastEndHeartMs = millis();
+    spawnHeart(rand(18, 90), 70, rand(0, 2) === 0 ? C_HEART : C_PINK);
+  }
+  fillRoundRect(4, 76, 120, 50, 6, C_BOX); drawRoundRect(4, 76, 120, 50, 6, C_PINK);
+  drawText("07/11/24", 9, 81, C_PINK, 1); drawMiniHeart(61, 82, C_HEART); drawText("30/12/24", 71, 81, C_PINK, 1);
+  const daysTogether = Math.max(0, Math.floor((Date.now() - new Date(SITE_CONFIG.datingDate + "T00:00:00").getTime()) / 86400000));
+  drawCenter(daysTogether + " dias juntos", 93, C_WHITE, 1);
+  drawCenter("e contando! <3", 103, C_GOLD, 1);
+  drawCenter("K1:Album  BOOT:Ant", 115, C_GRAY, 1);
+  updateAndDrawSnow(128);
+}
+
+// ===================== LOOP PRINCIPAL (30 FPS EXATOS DO ESP32) =====================
+let lastFrameMs = 0;
+function gameLoop(ts) {
+  requestAnimationFrame(gameLoop);
+  if (ts - lastFrameMs < 33) return;
+  lastFrameMs = ts;
+
+  updateTypewriter();
+  runAutoDemo();
+
+  switch (curScene) {
+    case SC_TITLE:              renderTitle(); break;
+    case SC_CH1_MATCH:          renderCh1Match(); break;
+    case SC_CH2A_CROSSWALK:     renderCh2ACrosswalk(); break;
+    case SC_CH2B_STATION:       renderCh2BStation(); break;
+    case SC_CH3_GARAGE:         renderCh3Garage(); break;
+    case SC_CH4_HOLAMBRA:       renderCh4Holambra(); break;
+    case SC_CH5_WEDDING:        renderCh5Wedding(); break;
+    case SC_CH6_CINEMA:         renderCh6Cinema(); break;
+    case SC_CH7_ROUTINE:        renderCh7Routine(); break;
+    case SC_CH8_MOTO_NIGHT:     renderCh8MotoNight(); break;
+    case SC_CH9_MEANING:        renderCh9Meaning(); break;
+    case SC_CH10_FUTURE:        renderCh10Future(); break;
+    case SC_CH_CUSTOM:          renderChCustom(); break;
+    case SC_CH11_CHRISTMAS:     renderCh11Christmas(); break;
+    case SC_CH12_QUIZ:          renderCh12Quiz(); break;
+    case SC_CH13_GIFT:          renderCh13Gift(); break;
+    case SC_CH14_SECRET_LETTER: renderCh14SecretLetter(); break;
+    case SC_ENDING:             renderEnding(); break;
+  }
+
+  updateAndDrawHearts();
+  updateAndDrawConfetti();
+
+  const td = millis() - transMs;
+  if (td < 160) {
+    const bar = Math.floor(64 * (160 - td) / 160);
+    if (bar > 0) { fillRect(0, 0, 128, bar, C_BG); fillRect(0, 128 - bar, 128, bar, C_BG); }
+  }
+  if (millis() < toastUntil) {
+    fillRoundRect(16, 4, 96, 16, 4, C_BOX); drawRoundRect(16, 4, 96, 16, 4, C_GOLD);
+    drawCenter(toastMsg, 8, C_GOLD, 1);
+  }
+}
+
+// ===================== EVENTOS DE BOTOES & TECLADO =====================
+function bindHoldBtn(elId, keyName, onPress) {
+  const el = document.getElementById(elId);
+  let repTimer = null;
+  const down = (e) => {
+    e.preventDefault();
+    if (btnDown[keyName]) return;
+    btnDown[keyName] = true;
+    el.classList.add("pressed");
+    onPress();
+    if (keyName === "k1" || keyName === "k2") {
+      repTimer = setInterval(() => {
+        if (curScene === SC_CH14_SECRET_LETTER && step === 2) onPress();
+      }, 120);
+    }
+  };
+  const up = () => {
+    btnDown[keyName] = false;
+    el.classList.remove("pressed");
+    if (repTimer) { clearInterval(repTimer); repTimer = null; }
+  };
+  el.addEventListener("pointerdown", down);
+  window.addEventListener("pointerup", up);
+  el.addEventListener("pointercancel", up);
+}
+
+bindHoldBtn("btnK1", "k1", handleAdvance);
+bindHoldBtn("btnK2", "k2", handleK2Press);
+bindHoldBtn("btnBoot", "boot", handleBack);
+
+// Clique direto na tela do RPG tambem avanca!
+rpgCanvas.addEventListener("click", () => {
+  if (curScene === SC_CH6_CINEMA && step === 3) return;
+  if (curScene === SC_CH8_MOTO_NIGHT && step === 2) return;
+  handleAdvance();
+});
+
+window.addEventListener("keydown", (e) => {
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+  if (e.code === "Space" || e.code === "Enter" || e.code === "ArrowUp" || e.code === "ArrowLeft") {
+    if (e.code === "Space" || e.code === "ArrowUp" || e.code === "ArrowLeft") e.preventDefault();
+    btnDown.k1 = true;
+    if (!e.repeat || (curScene === SC_CH14_SECRET_LETTER && step === 2)) handleAdvance();
+  } else if (e.code === "KeyC" || e.code === "ArrowDown" || e.code === "ArrowRight") {
+    e.preventDefault();
+    btnDown.k2 = true;
+    if (!e.repeat || (curScene === SC_CH14_SECRET_LETTER && step === 2)) handleK2Press();
+  } else if (e.code === "Backspace" || e.code === "Escape") {
+    e.preventDefault();
+    btnDown.boot = true;
+    if (!e.repeat) handleBack();
+  }
+});
+window.addEventListener("keyup", (e) => {
+  if (["Space","Enter","ArrowUp","ArrowLeft"].includes(e.code)) btnDown.k1 = false;
+  if (["KeyC","ArrowDown","ArrowRight"].includes(e.code)) btnDown.k2 = false;
+  if (["Backspace","Escape"].includes(e.code)) btnDown.boot = false;
+});
+
+// ===================== UI: ABAS, CONTADORES, CAPITULOS E MURAL =====================
+function openTab(id) {
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("on"));
+  document.querySelectorAll(".nav-tab").forEach(b => b.classList.toggle("on", b.dataset.tab === id));
+  document.getElementById(id).classList.add("on");
+}
+
+function updateCounters() {
+  const now = new Date();
+  const dDating = new Date(SITE_CONFIG.datingDate + "T00:00:00");
+  const dMatch = new Date(SITE_CONFIG.matchDate + "T00:00:00");
+  const diffD = Math.max(0, Math.floor((now - dDating) / 86400000));
+  const diffM = Math.max(0, Math.floor((now - dMatch) / 86400000));
+  const hrs = Math.floor(((now - dDating) % 86400000) / 3600000);
+  const mins = Math.floor(((now - dDating) % 3600000) / 60000);
+  document.getElementById("datingCounter").textContent = diffD + " dias";
+  document.getElementById("datingDetail").textContent = `${hrs}h ${mins}min ao seu lado`;
+  document.getElementById("matchCounter").textContent = diffM + " dias";
+
+  // Proximo aniversario de namoro (dia 30/12)
+  let nextAnniv = new Date(now.getFullYear(), 11, 30);
+  if (now > nextAnniv) nextAnniv = new Date(now.getFullYear() + 1, 11, 30);
+  const years = nextAnniv.getFullYear() - dDating.getFullYear();
+  const rem = Math.ceil((nextAnniv - now) / 86400000);
+  if (rem === 0 || (now.getDate() === 30 && now.getMonth() === 11)) {
+    document.getElementById("milestoneCounter").textContent = `Hoje! ${years} anos <3`;
+    document.getElementById("milestoneDetail").textContent = "Feliz aniversario de namoro!";
+  } else {
+    document.getElementById("milestoneCounter").textContent = `Faltam ${rem} dias`;
+    document.getElementById("milestoneDetail").textContent = `para nossos ${years} anos!`;
+  }
+}
+
+const BASE_CHAPTERS = [
+  { sc: SC_CH1_MATCH, t: "01. O Match", d: "07/11/2024", m: "Nosso match no Tinder, o classico 'vc ia ser uma advogada mt gata pqp kkk' e a ida pro WhatsApp porque eu era low profile sem rede social nenhuma." },
+  { sc: SC_CH2A_CROSSWALK, t: "02. A Faixa", d: "08/12/2024", m: "Primeiro encontro: saindo do condominio, voce me fez dar toda a volta na calcada so pra atravessar na faixa de pedestres." },
+  { sc: SC_CH2B_STATION, t: "03. Estacao", d: "08/12/2024", m: "Sorveteria perto da sua casa e depois a estacao antiga de Louveira. O celular tocando sem parar e a gente tao confortavel que nem viu o tempo passar." },
+  { sc: SC_CH3_GARAGE, t: "04. A Garagem", d: "30/12/2024", m: "Sem carro, sem moto, so Uber e caminhada — e o pedido de namoro mais fofo na sua garagem." },
+  { sc: SC_CH4_HOLAMBRA, t: "05. Holambra", d: "Viagem", m: "Nossa primeira viagem longe sozinhos, voce linda no campo de girassois e a nossa careta oficial com a lingua pra fora." },
+  { sc: SC_CH5_WEDDING, t: "06. Casamento", d: "Festa", m: "Entrando juntos no casamento da sua irma enquanto todos olhavam pra nos dois — voce perfeita naquele vestido azul." },
+  { sc: SC_CH6_CINEMA, t: "07. Toy Story 5", d: "Cinema", m: "Cinema com sua irmazinha mais nova pra ver o novo Toy Story, com direito ao balde de pipoca do Buzz Lightyear." },
+  { sc: SC_CH7_ROUTINE, t: "08. Nossa Rotina", d: "Todo dia", m: "Hot roll do Tauste no carro, a torta de cookies do meu tio que voce ama, figurinhas, Halloween e secar seu cabelo no quarto." },
+  { sc: SC_CH8_MOTO_NIGHT, t: "09. Moto & Dengo", d: "Noites", m: "Indo de moto a noite depois do trampo so pra fofocar, ficar sob o cobertor e dar beijinhos no seu pescoco antes de ir embora." },
+  { sc: SC_CH10_FUTURE, t: "10. Nosso Futuro", d: "Planos", m: "Nosso apartamento, nosso casamento, o Theo primeiro e depois a Alice. Nosso amor e parceria sempre vao prevalecer." },
+  { sc: SC_CH12_QUIZ, t: "11. Quiz & Natal", d: "25/12/2026", m: "O cadeado do casal, a caixa de presente conectada pelos dois chaveiros e a carta secreta." }
+];
+
+function renderChapterGridAndMural() {
+  const cg = document.getElementById("chapterGrid");
+  const mg = document.getElementById("muralGrid");
+  cg.innerHTML = "";
+  mg.innerHTML = "";
+
+  BASE_CHAPTERS.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "chap-btn";
+    b.dataset.sc = c.sc;
+    b.innerHTML = `${c.t}<span>${c.d}</span>`;
+    b.onclick = () => { applySceneStep(c.sc, 0); openTab("tabRpg"); };
+    cg.appendChild(b);
+
+    const mc = document.createElement("article");
+    mc.className = "mural-card";
+    mc.innerHTML = `<span class="m-date">${c.d}</span><h4>${c.t}</h4><p>${c.m}</p>
+      <div class="m-actions"><button class="mini-act" onclick="applySceneStep(${c.sc},0);openTab('tabRpg')">Ver no RPG</button></div>`;
+    mg.appendChild(mc);
+  });
+
+  // Cenas Extras adicionadas pelo usuario!
+  (SITE_CONFIG.extraChapters || []).forEach((ec, idx) => {
+    const b = document.createElement("button");
+    b.className = "chap-btn";
+    b.dataset.custom = idx;
+    b.innerHTML = `+ ${ec.title}<span>${ec.date || "Extra"}</span>`;
+    b.onclick = () => { customChapIdx = idx; applySceneStep(SC_CH_CUSTOM, 0); openTab("tabRpg"); };
+    cg.appendChild(b);
+
+    const mc = document.createElement("article");
+    mc.className = "mural-card";
+    mc.innerHTML = `<span class="m-date">${ec.date || "Nova Memoria"}</span><h4>${ec.title}</h4>
+      <p>${ec.muralText || (ec.lines || []).join(" ")}</p>
+      <div class="m-actions">
+        <button class="mini-act" onclick="customChapIdx=${idx};applySceneStep(${SC_CH_CUSTOM},0);openTab('tabRpg')">Ver no RPG</button>
+        <button class="mini-act" onclick="removeCustomScene(${idx})">Remover</button>
+      </div>`;
+    mg.appendChild(mc);
+  });
+
+  // Fotos pixel art no Mural
+  const slots = getValidPhotoSlots();
+  slots.forEach(sl => {
+    const p = SITE_CONFIG.rpgPhotos[sl];
+    const mc = document.createElement("article");
+    mc.className = "mural-card";
+    mc.innerHTML = `<span class="m-date">Foto Pixel Art #${sl+1}</span>
+      <h4>${p.cap || "Nosso Registro"}</h4>
+      <img src="${p.dataUrl}" style="image-rendering:pixelated;object-fit:contain;background:#000" alt="Foto RPG">
+      <div class="m-actions"><button class="mini-act" onclick="applySceneStep(${SC_ENDING},0);endingPage=${slots.indexOf(sl)+1};openTab('tabRpg')">Ver Animada no RPG</button></div>`;
+    mg.appendChild(mc);
+  });
+
+  highlightChapterGrid();
+}
+
+function highlightChapterGrid() {
+  document.querySelectorAll(".chap-btn").forEach(b => {
+    if (curScene === SC_CH_CUSTOM) b.classList.toggle("cur", b.dataset.custom === String(customChapIdx));
+    else b.classList.toggle("cur", Number(b.dataset.sc) === curScene);
+  });
+}
+
+// ===================== ESTUDIO: CARTA, FOTOS PIXEL ART, NOVAS CENAS =====================
+function syncStudioInputs() {
+  document.getElementById("inpPin").value = SITE_CONFIG.secretLetter.pin || "3012";
+  document.getElementById("chkDemoLetter").checked = !!SITE_CONFIG.secretLetter.demoShowLetter;
+  document.getElementById("inpLetter").value = SITE_CONFIG.secretLetter.text || "";
+  loadSlotMeta();
+}
+
+function saveLetterStudio() {
+  const pin = document.getElementById("inpPin").value.replace(/\D/g, "");
+  if (pin.length !== 4) { document.getElementById("msgLetter").textContent = "A senha precisa ter 4 numeros!"; return; }
+  SITE_CONFIG.secretLetter.pin = pin;
+  SITE_CONFIG.secretLetter.demoShowLetter = document.getElementById("chkDemoLetter").checked;
+  SITE_CONFIG.secretLetter.text = document.getElementById("inpLetter").value;
+  buildLetterLines();
+  persistSiteConfig();
+  document.getElementById("msgLetter").textContent = "Carta e senha (" + pin + ") salvas!";
+}
+
+function addCustomScene() {
+  const title = document.getElementById("ncTitle").value.trim();
+  const date = document.getElementById("ncDate").value.trim();
+  const bg = document.getElementById("ncBg").value;
+  const lines = document.getElementById("ncLines").value.split("\n").map(s => s.trim()).filter(Boolean);
+  const muralText = document.getElementById("ncMural").value.trim();
+  if (!title || lines.length === 0) {
+    document.getElementById("msgScene").textContent = "Preencha pelo menos o titulo e 1 fala!";
+    return;
+  }
+  SITE_CONFIG.extraChapters.push({ id: "c_" + Date.now(), title, date, bg, lines, muralText });
+  persistSiteConfig();
+  renderChapterGridAndMural();
+  document.getElementById("ncTitle").value = "";
+  document.getElementById("ncDate").value = "";
+  document.getElementById("ncLines").value = "";
+  document.getElementById("ncMural").value = "";
+  document.getElementById("msgScene").textContent = "Nova cena adicionada ao RPG e ao Mural!";
+}
+
+function removeCustomScene(idx) {
+  SITE_CONFIG.extraChapters.splice(idx, 1);
+  persistSiteConfig();
+  renderChapterGridAndMural();
+}
+
+// Conversor de fotos reais -> Pixel Art 64x64 (mesmo motor do ESP!)
+const BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+const GBC = [[16,16,32],[48,40,72],[96,68,92],[168,86,96],[232,126,118],[248,200,148],[252,248,216],[72,132,96],[124,196,120],[64,116,184],[128,188,236],[236,204,72]];
+let convImg = null, convBaseData = null, convDataUrl = null, cpx = 0, cpy = 0, cdr = false, clx = 0, cly = 0;
+
+function quantPx(r, g, b, mode) {
+  if (mode === 2) {
+    let best = GBC[0], bd = 1e9;
+    for (const c of GBC) { const d = (r-c[0])**2 + (g-c[1])**2 + (b-c[2])**2; if (d < bd) { bd = d; best = c; } }
+    return best;
+  }
+  if (mode === 1) { r = Math.min(255, r * 1.08 + 10); g = Math.min(255, g * 1.02); b = b * 0.86; }
+  if (mode === 3) { r = r * 0.78 + 50; g = g * 0.78 + 45; b = b * 0.82 + 48; }
+  const st = (mode === 0) ? 51 : 42.5;
+  return [Math.min(255, Math.round(r / st) * st), Math.min(255, Math.round(g / st) * st), Math.min(255, Math.round(b / st) * st)];
+}
+
+function rebuildConvPixelArt() {
+  if (!convImg) return;
+  const z = parseFloat(document.getElementById("rngZoom").value);
+  const ct = parseInt(document.getElementById("rngCont").value, 10);
+  const pal = parseInt(document.getElementById("selPal").value, 10);
+  const dt = document.getElementById("chkDither").checked;
+  document.getElementById("lblZoom").textContent = z.toFixed(2);
+  document.getElementById("lblCont").textContent = ct;
+
+  const iw = convImg.width, ih = convImg.height, cs = Math.min(iw, ih) / z;
+  const mx = (iw - cs) / 2, my = (ih - cs) / 2;
+  cpx = constrain(cpx, -mx, mx); cpy = constrain(cpy, -my, my);
+  const sx = (iw - cs) / 2 + cpx, sy = (ih - cs) / 2 + cpy;
+
+  const off = document.createElement("canvas"); off.width = 64; off.height = 64;
+  const ox = off.getContext("2d"); ox.imageSmoothingQuality = "high";
+  ox.filter = `contrast(${ct}%) saturate(125%)`;
+  ox.drawImage(convImg, sx, sy, cs, cs, 0, 0, 64, 64);
+  const id = ox.getImageData(0, 0, 64, 64), d = id.data;
+  for (let y = 0; y < 64; y++) for (let x = 0; x < 64; x++) {
+    const k = (y * 64 + x) * 4;
+    const b = dt ? (BAYER[(y & 3) * 4 + (x & 3)] / 16 - 0.5) * 34 : 0;
+    const [qr, qg, qb] = quantPx(constrain(d[k] + b, 0, 255), constrain(d[k+1] + b, 0, 255), constrain(d[k+2] + b, 0, 255), pal);
+    d[k] = qr; d[k+1] = qg; d[k+2] = qb; d[k+3] = 255;
+  }
+  ox.putImageData(id, 0, 0);
+  convBaseData = id;
+  convDataUrl = off.toDataURL("image/png");
+}
+
+setInterval(() => {
+  if (!convBaseData) return;
+  const pctx = document.getElementById("pxConvCanvas").getContext("2d");
+  pctx.putImageData(convBaseData, 0, 0);
+  const fx = parseInt(document.getElementById("selFx").value, 10), t = Date.now() / 280;
+  for (let i = 0; i < 6; i++) {
+    const x = Math.floor((i * 11 + 5) % 58) + 2;
+    if (fx === 0) {
+      const y = Math.floor((i * 17 + 7) % 56) + 3;
+      if (Math.floor(t + i) % 2 === 0) { pctx.fillStyle = "#ffe066"; pctx.fillRect(x, y - 1, 1, 3); pctx.fillRect(x - 1, y, 3, 1); }
+    } else if (fx === 1) {
+      const y = 60 - Math.floor((t * 6 + i * 11) % 58);
+      pctx.fillStyle = "#ff3366"; pctx.fillRect(x, y, 2, 2); pctx.fillRect(x + 2, y, 2, 2); pctx.fillRect(x + 1, y + 1, 2, 2);
+    } else {
+      const y = Math.floor((t * 5 + i * 12) % 62);
+      pctx.fillStyle = fx === 2 ? "#fff" : (i % 2 ? "#ffe066" : "#ff5ca8");
+      pctx.fillRect(x, y, 2, 2);
+    }
+  }
+}, 120);
+
+document.getElementById("inpPhotoFile").onchange = (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  const im = new Image();
+  im.onload = () => { convImg = im; cpx = 0; cpy = 0; document.getElementById("rngZoom").value = 1.2; rebuildConvPixelArt(); };
+  im.src = URL.createObjectURL(f);
+};
+["rngZoom","rngCont","selPal","chkDither"].forEach(id => document.getElementById(id).oninput = rebuildConvPixelArt);
+const pxCv = document.getElementById("pxConvCanvas");
+const sdPx = (x,y) => { if (!convImg) return; cdr = true; clx = x; cly = y; };
+const mdPx = (x,y) => {
+  if (!cdr || !convImg) return;
+  const sc = (Math.min(convImg.width, convImg.height) / parseFloat(document.getElementById("rngZoom").value)) / 192;
+  cpx -= (x - clx) * sc; cpy -= (y - cly) * sc; clx = x; cly = y; rebuildConvPixelArt();
+};
+pxCv.onmousedown = e => sdPx(e.clientX, e.clientY);
+window.addEventListener("mousemove", e => mdPx(e.clientX, e.clientY));
+window.addEventListener("mouseup", () => cdr = false);
+pxCv.ontouchstart = e => { e.preventDefault(); sdPx(e.touches[0].clientX, e.touches[0].clientY); };
+pxCv.ontouchmove = e => { e.preventDefault(); mdPx(e.touches[0].clientX, e.touches[0].clientY); };
+pxCv.ontouchend = () => cdr = false;
+
+function loadSlotMeta() {
+  const sl = parseInt(document.getElementById("selSlot").value, 10);
+  const p = SITE_CONFIG.rpgPhotos[sl];
+  document.getElementById("selFx").value = p ? (p.fx || 0) : 0;
+  document.getElementById("inpCap").value = p ? (p.cap || "") : "";
+}
+function saveConvertedPhoto() {
+  if (!convDataUrl) { document.getElementById("msgPhoto").textContent = "Escolha uma foto primeiro!"; return; }
+  const sl = parseInt(document.getElementById("selSlot").value, 10);
+  SITE_CONFIG.rpgPhotos[sl] = {
+    dataUrl: convDataUrl,
+    fx: parseInt(document.getElementById("selFx").value, 10),
+    cap: stripAccents(document.getElementById("inpCap").value.trim()).substring(0, 18)
+  };
+  persistSiteConfig();
+  rebuildPhotoImgCache();
+  renderChapterGridAndMural();
+  document.getElementById("msgPhoto").textContent = "Foto Pixel Art " + (sl + 1) + " salva no Album e no Mural!";
+}
+function clearPhotoSlot() {
+  const sl = parseInt(document.getElementById("selSlot").value, 10);
+  SITE_CONFIG.rpgPhotos[sl] = null;
+  persistSiteConfig();
+  rebuildPhotoImgCache();
+  renderChapterGridAndMural();
+  document.getElementById("msgPhoto").textContent = "Slot " + (sl + 1) + " limpo!";
+}
+
+function exportConfigBlock() {
+  const out = "const DEFAULT_SITE_CONFIG = " + JSON.stringify(SITE_CONFIG, null, 2) + ";";
+  document.getElementById("txtExport").value = out;
+  document.getElementById("msgExport").textContent = "Codigo gerado! Copie e substitua o DEFAULT_SITE_CONFIG no seu index.html do GitHub.";
+}
+function copyExportBlock() {
+  const el = document.getElementById("txtExport");
+  if (!el.value) exportConfigBlock();
+  el.select();
+  navigator.clipboard?.writeText(el.value);
+  document.getElementById("msgExport").textContent = "Copiado para a area de transferencia!";
+}
+
+// ===================== PERSONALIZACAO VISUAL (FONTE, COR, PAPEL DE PAREDE) =====================
+const FONT_MAP = {
+  quicksand: { main: "'Quicksand', sans-serif", title: "'Quicksand', sans-serif" },
+  pixel:     { main: "'Nunito', sans-serif", title: "'Press Start 2P', monospace" },
+  hand:      { main: "'Nunito', sans-serif", title: "'Caveat', cursive" },
+  serif:     { main: "'Nunito', sans-serif", title: "'Playfair Display', serif" }
+};
+const THEME_PRESETS = {
+  night:  { bg1: "#0c0a1a", bg2: "#241338", accent: "#ff5ca8" },
+  sakura: { bg1: "#240d1d", bg2: "#4d1a3b", accent: "#ff7eb6" },
+  natal:  { bg1: "#091b14", bg2: "#2d0f18", accent: "#ef4444" },
+  cozy:   { bg1: "#1a120e", bg2: "#3b261c", accent: "#f59e0b" },
+  lilac:  { bg1: "#130f26", bg2: "#2f1e54", accent: "#c084fc" }
+};
+
+function applyThemeToDOM() {
+  const t = SITE_CONFIG.theme;
+  const f = FONT_MAP[t.font] || FONT_MAP.quicksand;
+  document.documentElement.style.setProperty("--bg", t.bg1);
+  document.documentElement.style.setProperty("--bg2", t.bg2);
+  document.documentElement.style.setProperty("--accent", t.accent);
+  document.documentElement.style.setProperty("--font-main", f.main);
+  document.documentElement.style.setProperty("--font-title", f.title);
+  document.documentElement.style.setProperty("--wp-blur", (t.blur ?? 6) + "px");
+  document.documentElement.style.setProperty("--wp-dim", ((t.dim ?? 52) / 100).toFixed(2));
+  document.getElementById("siteTitleText").textContent = SITE_CONFIG.siteTitle || "Nossa Historia <3";
+
+  const wp = document.getElementById("wallpaperLayer");
+  const ov = document.getElementById("wallpaperOverlay");
+  if (t.wallpaper && t.wallpaper.trim().length > 0) {
+    wp.style.backgroundImage = `url("${t.wallpaper.replace(/"/g, '%22')}")`;
+    wp.classList.add("active");
+    ov.classList.add("active");
+  } else {
+    wp.style.backgroundImage = "";
+    wp.classList.remove("active");
+    ov.classList.remove("active");
+  }
+}
+
+function syncThemeInputs() {
+  const t = SITE_CONFIG.theme;
+  document.getElementById("stTitle").value = SITE_CONFIG.siteTitle || "Nossa Historia <3";
+  document.getElementById("stFont").value = t.font || "quicksand";
+  document.getElementById("stBg1").value = t.bg1 || "#0c0a1a";
+  document.getElementById("stBg2").value = t.bg2 || "#241338";
+  document.getElementById("stAccent").value = t.accent || "#ff5ca8";
+  document.getElementById("stWpUrl").value = (t.wallpaper && !t.wallpaper.startsWith("data:")) ? t.wallpaper : "";
+  document.getElementById("stBlur").value = t.blur ?? 6;
+  document.getElementById("stDim").value = t.dim ?? 52;
+  document.getElementById("lblBlur").textContent = t.blur ?? 6;
+  document.getElementById("lblDim").textContent = t.dim ?? 52;
+}
+
+function liveThemeChange() {
+  SITE_CONFIG.siteTitle = document.getElementById("stTitle").value || "Nossa Historia <3";
+  SITE_CONFIG.theme.font = document.getElementById("stFont").value;
+  SITE_CONFIG.theme.bg1 = document.getElementById("stBg1").value;
+  SITE_CONFIG.theme.bg2 = document.getElementById("stBg2").value;
+  SITE_CONFIG.theme.accent = document.getElementById("stAccent").value;
+  const u = document.getElementById("stWpUrl").value.trim();
+  if (u.length > 0) SITE_CONFIG.theme.wallpaper = u;
+  else if (!SITE_CONFIG.theme.wallpaper.startsWith("data:")) SITE_CONFIG.theme.wallpaper = "";
+  SITE_CONFIG.theme.blur = parseInt(document.getElementById("stBlur").value, 10);
+  SITE_CONFIG.theme.dim = parseInt(document.getElementById("stDim").value, 10);
+  document.getElementById("lblBlur").textContent = SITE_CONFIG.theme.blur;
+  document.getElementById("lblDim").textContent = SITE_CONFIG.theme.dim;
+  applyThemeToDOM();
+}
+
+function applyPreset(name) {
+  const p = THEME_PRESETS[name]; if (!p) return;
+  SITE_CONFIG.theme.bg1 = p.bg1;
+  SITE_CONFIG.theme.bg2 = p.bg2;
+  SITE_CONFIG.theme.accent = p.accent;
+  syncThemeInputs();
+  applyThemeToDOM();
+}
+
+document.getElementById("stWpFile").onchange = (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  // Redimensiona de forma inteligente para caber confortavel no localStorage
+  const im = new Image();
+  im.onload = () => {
+    const maxDim = 1200;
+    let w = im.width, h = im.height;
+    if (w > maxDim || h > maxDim) {
+      if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+      else { w = Math.round(w * maxDim / h); h = maxDim; }
+    }
+    const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+    cv.getContext("2d").drawImage(im, 0, 0, w, h);
+    SITE_CONFIG.theme.wallpaper = cv.toDataURL("image/jpeg", 0.78);
+    document.getElementById("stWpUrl").value = "";
+    applyThemeToDOM();
+    persistSiteConfig();
+    document.getElementById("msgTheme").textContent = "Papel de parede aplicado!";
+  };
+  im.src = URL.createObjectURL(f);
+};
+
+function clearWallpaper() {
+  SITE_CONFIG.theme.wallpaper = "";
+  document.getElementById("stWpUrl").value = "";
+  document.getElementById("stWpFile").value = "";
+  applyThemeToDOM();
+  persistSiteConfig();
+  document.getElementById("msgTheme").textContent = "Papel de parede removido!";
+}
+function saveThemeLocal() {
+  liveThemeChange();
+  persistSiteConfig();
+  document.getElementById("msgTheme").textContent = "Personalizacao salva!";
+}
+function resetThemeDefault() {
+  SITE_CONFIG.theme = JSON.parse(JSON.stringify(DEFAULT_SITE_CONFIG.theme));
+  SITE_CONFIG.siteTitle = DEFAULT_SITE_CONFIG.siteTitle;
+  syncThemeInputs();
+  applyThemeToDOM();
+  persistSiteConfig();
+  document.getElementById("msgTheme").textContent = "Visual padrao restaurado!";
+}
+
+// ===================== INICIALIZACAO =====================
+loadSiteConfig();
+applyThemeToDOM();
+syncThemeInputs();
+syncStudioInputs();
+buildLetterLines();
+rebuildPhotoImgCache();
+renderChapterGridAndMural();
+updateCounters();
+setInterval(updateCounters, 30000);
+initSnow();
+applySceneStep(SC_TITLE, 0);
+requestAnimationFrame(gameLoop);
+</script>
+</body>
+</html>
